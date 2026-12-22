@@ -3,91 +3,84 @@
 <head>
 <meta charset="utf-8">
 <title>Itália a dois</title>
-<meta name="claude:search" content="Guia de viagem de inverno pelo norte da Itália e pela Suíça, dia a dia, de 29/12 a 09/01. Mostra fotos, horários, rotas a pé no mapa, onde comer, lojas e datas das liquidações, pontos de atenção e planos B. Visual de cartaz de trem alpino. Também: roteiro, itinerário, travel guide.">
+<meta name="claude:search" content="Guia de viagem de inverno pelo norte da Itália e pela Suíça, dia a dia, de 29/12 a 09/01. Mostra fotos, horários, rotas a pé no mapa, onde comer, lojas e datas das liquidações, pontos de atenção e planos B. Visual sóbrio, nas cores do lago de Como. Também: roteiro, itinerário, travel guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
+<meta name="theme-color" content="#1c313c">
+<meta property="og:title" content="Itália a dois"><meta property="og:description" content="Nosso roteiro, de 29 de dezembro a 9 de janeiro.">
+<meta property="og:image" content="https://iagocostaoff-byte.github.io/italia/fotos/var.jpg">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b1f);--ink:light-dark(#2a1029,#fbeaea);--soft:light-dark(#6d4a68,#d3b3cb);--pink:light-dark(#fde4de,#38183a);--line:light-dark(#ecccd0,#56305a);--red:light-dark(#c4142f,#ff7f86);--plum:#43183f}
+@font-face{font-family:"Bodoni Moda";src:url(fontes/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* Cores tiradas da foto de Varenna: água do lago, pedra, ocre das casas, telha */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f6,#101a1f);--ink:light-dark(#18262d,#e6ecec);--soft:light-dark(#53636a,#a3b3b9);--tint:light-dark(#e6ebea,#18262d);--line:light-dark(#c9d2d3,#32444c);--lake:light-dark(#24566b,#9cc4d3);--brick:light-dark(#8f3b26,#e39a80);--deep:#1c313c;--ochre:#dfb173}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Josefin Sans",Futura,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,46px)}h3{font-size:21px}p{margin:0;max-width:68ch}
-a{color:var(--red);text-underline-offset:3px}
-ul{margin:0;padding-left:1.15em}li{margin:.35em 0;max-width:68ch}
-button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--red);background:transparent;color:var(--red);cursor:pointer}
-button[aria-pressed=true]{background:#c4142f;border-color:#c4142f;color:#fff}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:17px;font-weight:700;line-height:1.3;margin:0}p{margin:0;max-width:66ch}
+a{color:var(--lake);text-underline-offset:3px;text-decoration-thickness:1px}
+ul{margin:0;padding-left:1.1em}li{margin:.35em 0;max-width:66ch}li::marker{color:var(--soft)}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:3px;border:1px solid var(--lake);background:transparent;color:var(--lake);cursor:pointer}
+button[aria-pressed=true]{background:#24566b;border-color:#24566b;color:#fff}
+:focus-visible{outline:2px solid var(--lake);outline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,20px)}.in{max-width:1120px;margin:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <style>
-.hero{background:#f6a48f;color:#43183f;position:relative}
-.hero svg{display:block;width:100%;height:clamp(250px,42vw,480px)}
-.hero div{padding:clamp(28px,5vw,56px) max(5vw,16px) 0;max-width:1240px;margin:auto}
-.hero h1{font-size:clamp(44px,8vw,52px)}.hero p{font-size:18px;margin-top:8px}
+.hero{background:var(--deep);color:#f1f4f3;display:grid}
+.hero img{display:block;width:100%;height:clamp(300px,82vw,440px);object-fit:cover;object-position:60% 75%}
+.hero div{padding:32px max(5vw,20px) 40px;display:grid;gap:14px;align-content:end;justify-items:start}
+.hero h1{font-size:clamp(46px,6.4vw,84px);line-height:1}.hero p{font-size:18px;max-width:36ch}.hero small{font-size:13px;color:#b4c3c8}.hero small a{color:inherit}
+.hero .pl{color:#1c313c;background:var(--ochre);text-decoration:none;font-weight:600;padding:11px 18px;min-height:44px;border-radius:3px;margin-top:8px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.hero img{order:2;height:min(74vh,640px)}.hero div{padding:48px 40px 48px max(5vw,calc(50vw - 560px))}}
 </style>
-<header class="hero">
-<div><h1>Itália a dois</h1><p>De 29 de dezembro a 9 de janeiro: Milão, lagos, Turim, neve em Aosta, o Matterhorn e o trem do Bernina.</p></div>
-<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Trem vermelho num viaduto, com os Alpes nevados e um lago">
-<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a48f"/><stop offset="1" stop-color="#fdd3b8"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a34e78"/><stop offset="1" stop-color="#5d2456"/></linearGradient></defs>
-<path fill="url(#s)" d="M0 0h1200v480H0z"/><circle cx="905" cy="120" r="62" fill="#fff3e4"/>
-<path fill="#e58a8c" d="M0 260l130-95 90 60 120-110 130 120 110-70 150 95 130-120 140 110 90-60 110 80v210H0z"/>
-<path fill="#b65f80" d="M120 370C260 300 330 200 420 70q22-34 44 4c40 74 60 86 96 130 60 74 110 120 210 166z"/>
-<path fill="#fff6f0" d="M330 205C370 150 396 108 420 70q22-34 44 4c26 48 44 70 62 94l-34-12-22 40-34-42-30 50-28-32z"/>
-<path fill="#e9b7bd" d="M448 52c6 5 11 12 16 22 26 48 44 70 62 94l-34-12-22 40-14-58z"/>
-<path fill="#8c3f6d" d="M640 390c90-40 150-120 200-168 20-18 34-16 52 4 60 70 150 130 308 150v40z"/>
-<path fill="#fff6f0" d="M790 270l50-48c20-18 34-16 52 4l44 46-34-8-24 22-26-28-28 26z"/>
-<path fill="url(#l)" d="M0 372h1200v108H0z"/><path stroke="#f6a48f" stroke-width="4" stroke-linecap="round" opacity=".7" d="M700 420h130m30 18h90m-380 14h110M960 404h80"/>
-<path fill="#43183f" d="M0 480V330c60 6 110 26 150 60s120 60 250 90zM1200 480V350c-70 10-120 40-160 70s-90 46-180 60z"/>
-<path fill="#5e2a57" d="M0 318h1200v22H0z"/>
-<g fill="none" stroke="#5e2a57" stroke-width="20"><path d="M150 480V390q0-50 50-50t50 50v90M250 390q0-50 50-50t50 50v90M350 390q0-50 50-50t50 50v90M450 390q0-50 50-50t50 50v90M550 390q0-50 50-50t50 50v90M650 390q0-50 50-50t50 50v90M750 390q0-50 50-50t50 50v90M850 390q0-50 50-50t50 50v90M950 390q0-50 50-50t50 50v90"/></g>
-<g><path fill="#d11a35" d="M250 262h196v52H250zM456 262h196v52H456zM662 262h176q26 4 40 52H662z"/><path fill="#9c0f27" d="M250 300h196v14H250zM456 300h196v14H456zM662 300h211l5 14H662z"/><path fill="#fff3e4" d="M264 272h36v20h-36zm44 0h36v20h-36zm44 0h36v20h-36zm44 0h36v20h-36zm74 0h36v20h-36zm44 0h36v20h-36zm44 0h36v20h-36zm44 0h36v20h-36zm74 0h36v20h-36zm44 0h36v20h-36zm44 0h36v20h-36zm48 0h22q12 6 18 20h-40z"/><path fill="#fff" d="M250 257h588v6H250z"/></g>
-</svg>
-</header>
+<header class="hero"><img src="fotos/var.jpg" alt="Varenna vista do alto, à beira do lago de Como">
+<div><h1>Itália a dois</h1><p>De 29 de dezembro a 9 de janeiro: Milão, lagos, Turim, neve em Aosta, o Matterhorn e o trem do Bernina.</p>
+<a class="pl" href="https://open.spotify.com/playlist/5Q6yMhmyn8gyE0vhTDf7xx" target="_blank" rel="noopener">Ouvir nossa playlist</a>
+<small>Varenna. Foto: <a href="https://commons.wikimedia.org/wiki/File:Varenna_Lago_di_Como.jpg" target="_blank" rel="noopener">Maurizio Moro5153</a>, CC BY-SA 4.0, recortada</small></div></header>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:var(--plum);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;color:#fff;text-decoration:none;padding:6px 12px;min-height:44px;display:grid;place-content:center;text-align:center;border-radius:10px;font-weight:600;font-size:15px;line-height:1.15}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:2px;padding:0 max(5vw,12px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:8px 11px;min-height:54px;display:grid;place-content:center;text-align:center;font-weight:600;font-size:15px;line-height:1.2;border-bottom:3px solid transparent}
 nav a small{display:block;font-size:13px;font-weight:400}
-nav a.on{background:#fff;color:#43183f}nav a.now{box-shadow:inset 0 0 0 2px #f6a48f}
+nav a.on{color:var(--ink);border-color:var(--lake)}nav a.now{color:var(--brick)}
 </style>
 <nav id="nav" aria-label="Dias e seções"></nav>
 
 <style>
-.todo{background:#c4142f;color:#fff}.todo .in{display:grid;gap:20px}.todo label{display:flex;gap:12px;padding:12px 0;border-top:1px solid #ffffff55;align-items:flex-start;cursor:pointer}
-.todo input{width:24px;height:24px;flex:none;accent-color:#43183f;margin:0}.todo a{color:#fff}.todo :checked+span{text-decoration:line-through;opacity:.75}
-.todo form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:40px}
+.todo{background:var(--tint)}.todo .in{display:grid;gap:16px}.todo label{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start;cursor:pointer}
+.todo input{width:22px;height:22px;flex:none;accent-color:#24566b;margin:1px 0 0}.todo :checked+span{text-decoration:line-through;color:var(--soft)}
+.todo form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
 </style>
 <section class="band todo" id="falta"><div class="in"><h2>O que falta fechar</h2><p>Em ordem de urgência. As marcações ficam só no seu aparelho.</p><form id="todo"></form></div></section>
 
 <style>
-.day{border-bottom:1px solid var(--line)}.day:nth-child(even){background:var(--pink)}
-.day .in{display:grid;gap:24px}.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:center}
-.num{font:700 clamp(58px,11vw,104px)/.8 "Josefin Sans",Futura,sans-serif;color:var(--red);padding-top:.12em}
-.num small{display:block;font:600 15px/1.3 Figtree,sans-serif;color:var(--soft);margin-top:4px}
+.day+.day .in{border-top:1px solid var(--line);padding-top:clamp(40px,6vw,80px)}.day{padding-bottom:0}.day:last-child{padding-bottom:clamp(40px,6vw,80px)}
+.day .in{display:grid;gap:26px}.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:start}
+.num{font:400 clamp(64px,10vw,112px)/.8 "Bodoni Moda",Didot,Georgia,serif;color:var(--lake);font-variant-numeric:lining-nums}
+.num small{display:block;font:500 14px/1.3 Figtree,sans-serif;color:var(--soft);margin-top:12px}
 .top p{margin-top:8px}.meta{color:var(--soft)}
-.pics{display:grid;gap:16px}.pics img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.pics{display:grid;gap:16px}.pics img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
 @media(min-width:700px){.n1 img{aspect-ratio:5/2}.n2{grid-template-columns:1fr 1fr}}
 figure{margin:0}figcaption{font-size:13px;color:var(--soft);margin-top:6px}figcaption a{color:inherit}
-.go{display:grid;gap:8px;justify-items:start}.go a{background:#c4142f;color:#fff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:22px;min-height:44px}
-.at{border:2px solid var(--red);border-radius:12px;padding:16px 18px}.at h3{color:var(--red)}
-.cols{display:grid;gap:28px 48px}@media(min-width:860px){.cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
-.tl{list-style:none;padding:0;margin:0}.tl li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;margin:0;padding:0 0 16px}
-.tl time{font-weight:700;color:var(--red)}.tl div{border-left:3px solid var(--red);padding-left:14px}
-.tl b,.tl b a{font-weight:700;color:var(--ink)}.tl span{display:block;color:var(--soft)}
-.side{display:grid;gap:22px;align-content:start}.side h3{margin-bottom:6px}
-.b{background:var(--plum);color:#fff;padding:16px 18px;border-radius:12px}.b h3{color:#fdd3b8}
+.go{display:grid;gap:8px;justify-items:start}.go a{background:#24566b;color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:3px;min-height:44px}
+.at{background:var(--tint);padding:18px 20px;border-radius:3px}.at h3{color:var(--brick)}
+.cols{display:grid;gap:32px 56px}@media(min-width:860px){.cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.tl{list-style:none;padding:0;margin:0 0 14px}.tl li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;margin:0;padding:12px 0;border-top:1px solid var(--line);max-width:none}
+.tl time{font-weight:600;color:var(--lake);font-variant-numeric:tabular-nums}
+.tl b,.tl b a{font-weight:600;color:var(--ink)}.tl a{text-decoration-color:var(--lake)}.tl span{display:block;color:var(--soft)}
+.side{display:grid;gap:26px;align-content:start}.side h3{margin-bottom:6px}
+.b{border-top:1px solid var(--line);padding-top:18px}
 .sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sw p{flex:0 0 100%;max-width:none}
 </style>
 <main id="days"></main>
 
-<style>.sale{background:#f6a48f;color:#43183f}.sale a{color:#43183f}.sale .in>p{margin-top:10px}
-.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 32px;margin:26px 0 34px}.cal b{display:block;font:700 40px/1 "Josefin Sans",Futura,sans-serif;color:#a30f26;margin-bottom:4px}
+<style>.sale{background:var(--tint)}.sale .in>p{margin-top:10px}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 32px;margin:26px 0 34px}.cal b{display:block;font:500 34px/1.1 "Bodoni Moda",Didot,Georgia,serif;color:var(--lake);margin-bottom:6px}
 .lj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px}.lj h3{margin-bottom:6px}</style>
 <section class="band sale" id="compras"><div class="in"><h2>Compras e liquidações</h2><p>As liquidações de inverno (<i>saldi</i>) têm data oficial por região. Quase todas começam em 05/01, então segurem as compras grandes.</p>
 <div class="cal"><div><b>29 e 30/12</b>Milão, preço cheio. Só o que falta para o frio.</div><div><b>02/01</b>Começa no Vale de Aosta. Vocês chegam lá no dia 04.</div><div><b>05/01</b>Começa em Milão, Turim e Verona.</div><div><b>09/01</b>Melhor dia: Verona, ou as lojas de Milão no fim da tarde.</div></div>
@@ -96,15 +89,15 @@ figure{margin:0}figcaption{font-size:13px;color:var(--soft);margin-top:6px}figca
 <div><h3>Para não cair em cilada</h3><ul><li>A etiqueta do saldo mostra o preço antigo e o novo. Compare.</li><li>Troca por gosto não é obrigatória na loja: prove antes e guarde a nota.</li><li>Tax free acima de €70 na mesma nota, com passaporte. Peça no caixa e valide no último aeroporto da União Europeia, com o produto à mão.</li><li>Cota na volta ao Brasil: US$ 1.000 por pessoa.</li></ul></div></div></div></section>
 
 <style>
-.eat{background:var(--plum);color:#fff}.eat a{color:#fdd3b8}.eat button{border-color:#fdd3b8;color:#fdd3b8}
+.eat button[aria-pressed=false]{border-color:var(--line);color:var(--ink)}
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 40px}
-.gr article{border-top:1px solid #ffffff44;padding:16px 0}.gr h3 a{color:#fff}.gr small{font-size:14px;color:#fdd3b8;display:block;margin:2px 0 4px}
+.gr article{border-top:1px solid var(--line);padding:16px 0}.gr small{font-size:14px;color:var(--soft);display:block;margin:2px 0 4px}
 </style>
 <section class="band eat" id="comer"><div class="in"><h2>Onde comer</h2><p style="margin-top:10px">Toque no nome para abrir no mapa. Os dias de fechamento vieram do Google Maps em 22/12. Entre 31/12 e 06/01 muita casa muda o horário, então ligue antes.</p><div class="fl" id="fl"></div><div class="gr" id="gr"></div></div></section>
 
-<style>.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 48px;margin-top:28px}.tips h3{margin-bottom:8px;color:var(--red)}
+<style>.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 48px;margin-top:28px}.tips h3{margin-bottom:8px}
 .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}.w>*{padding:8px 0;border-top:1px solid var(--line)}.w b{text-align:right}</style>
-<section class="band" id="dicas"><div class="in"><h2>Dicas para a viagem toda</h2><div class="tips">
+<section class="band" id="dicas" style="background:var(--tint)"><div class="in"><h2>Dicas para a viagem toda</h2><div class="tips">
 <div><h3>Dinheiro</h3><ul><li>Na maquininha, pague em euro na Itália e em franco na Suíça. Nunca em real: a conversão custa de 3% a 8% a mais.</li><li>Saque só em caixa de banco. Evite os da Euronet.</li><li>Converta francos na Revolut em dia útil.</li><li>Guarde os cartões em lugares diferentes e leve de €50 a €100 em espécie.</li><li>O <i>coperto</i> (€2 a €3 por pessoa) é normal, e gorjeta não é obrigatória.</li></ul></div>
 <div><h3>Trem, metrô e ônibus</h3><ul><li>Regional em papel: valide na máquina antes de entrar. Preço fixo, dá para comprar na hora.</li><li>Trem rápido (Frecciarossa, Italo) encarece perto da data.</li><li>Metrô de Milão: encoste o cartão na catraca, na entrada e na saída.</li><li>Entre Ivrea e Aosta a ferrovia está em obras e roda ônibus substituto.</li><li>Apps: Trenitalia, Italo, SBB (Suíça) e ATM Milano.</li></ul></div>
 <div><h3>Carro, a partir de 03/01</h3><ul><li>Leve CNH física, PID, passaporte e cartão de crédito físico com senha.</li><li><b>ZTL:</b> centros históricos têm câmera e multa. Pare fora e entre a pé em Turim, Aosta, Verona, Como e Milão.</li><li>Confirme pneu de inverno e correntes na retirada. Fotografe o carro todo.</li><li>Suíça: vinheta de CHF 40 (a eletrônica fica presa à placa).</li><li>Evite a A36 Pedemontana, de pedágio só eletrônico.</li><li>Quem dirige não bebe, e devolva com o tanque no mesmo nível.</li></ul></div>
@@ -115,7 +108,8 @@ figure{margin:0}figcaption{font-size:13px;color:var(--soft);margin-top:6px}figca
 <div><h3>Segurança</h3><ul><li>Emergência na Itália e na Suíça: <b>112</b>.</li><li>Atenção a batedor de carteira no Duomo, na Centrale e no metrô lotado.</li><li>Recuse pulseirinhas e milho para pombo na Piazza Duomo.</li><li>Confira se o seguro viagem cobre esqui.</li><li>Passaporte sempre com vocês nos dias de Suíça e de jogo.</li></ul></div>
 <div><h3>Agenda das cidades</h3><ul><li><a href="https://www.yesmilano.it">YesMilano</a>, site oficial da cidade</li><li><a href="https://www.milanotoday.it">MilanoToday</a> e <a href="https://www.mentelocale.it/milano/">MenteLocale</a>, agenda local</li><li><a href="https://turismotorino.org">Turismo Torino</a></li></ul></div>
 </div></div></section>
-<style>footer{background:#f6a48f;color:#43183f}footer a{color:#43183f}footer p+p{margin-top:10px}</style>
+<style>footer{background:var(--deep);color:#e3eaea}footer a{color:var(--ochre)}footer p+p{margin-top:10px}</style>
+<section class="band" id="trilha"><div class="in" style="display:grid;gap:14px;justify-items:start"><h2>Nossa trilha</h2><p>A playlist da viagem, para o carro, o trem e o hotel. Baixe no Spotify antes dos dias de montanha.</p><div id="tocador" style="width:100%"></div><a href="https://open.spotify.com/playlist/5Q6yMhmyn8gyE0vhTDf7xx" target="_blank" rel="noopener">Abrir no Spotify</a></div></section>
 <footer class="band"><div class="in"><h2 style="font-size:26px;margin-bottom:10px">Antes e depois</h2><p><b>28/12:</b> chegada a Milão.</p><p><b>10/01:</b> dia da volta. Horários de voo e reservas ficam com cada um, fora do site.</p><p style="margin-top:24px">Atualizado em 22/12/2026. Horários de deslocamento e distâncias a pé são estimativas. Conferidos na web: <a href="https://www.confcommercio.it/notizie/saldi-invernali-regole-e-calendario">datas dos saldos</a>, <a href="https://www.yesmilano.it/en/whats-on/all-events/new-year-eve-2027-concert-piazza-duomo">Réveillon</a>, <a href="https://www.italiamagnifica.com/it/attrazioni/biglietti/biglietti-duomo-di-milano">Duomo</a>, <a href="https://fortezzabellinzona.ch/en/visit/">Bellinzona</a>, <a href="https://turismotorino.org/en/visit/things-to-do-and-things-to-see/museums-and-heritage/museo-egizio">Museu Egípcio</a>, <a href="https://turismotorino.org/en/visit/things-to-do-and-things-to-see/museums-and-heritage/museo-nazionale-del-cinema-mole-antonelliana">Mole</a>, <a href="https://www.ticketlandia.com/m/event/museumentrance26">Lavazza</a>, <a href="https://museireali.cultura.gov.it/le-vacanze-natalizie-con-i-musei-reali-di-torino/">Musei Reali</a>, <a href="https://www.sbircialanotizia.it/articoli/2026/12/05/skyway-riapre-k7m2p/">Skyway</a>, <a href="https://pila.it/en/skipass-pila/daily-skipass/">Pila</a>, <a href="https://www.navigazionelaghi.it/en/notices/new-winter-timetables-2026-2027-available/">barcos</a> e <a href="https://www.visitverona.it/it/luoghi/anfiteatro-arena">Arena de Verona</a>.</p><p>Fotos do Wikimedia Commons, com autor e licença em cada legenda.</p></div></footer>
 
 <script src="dados.js"></script>

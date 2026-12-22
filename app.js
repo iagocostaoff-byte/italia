@@ -9,7 +9,7 @@ const iso=i=>+i>20?`2026-12-${i}`:`2027-01-${i.padStart(2,'0')}`, n=new Date(), 
 const pic=k=>{const p=IMG[k];return `<figure><img src="${p[0]}" alt="${p[1]}" loading="lazy"><figcaption>${p[1]}. Foto: <a href="${p[4]}" target="_blank" rel="noopener">${p[2]}</a>, ${p[3]}, recortada</figcaption></figure>`};
 const draw=()=>{
  $('days').innerHTML=days().map(d=>`<section class="band day" id="dia-${d.i}"><div class="in">
- <div class="top"><div class="num">${d.i}<small>${d.w}</small></div><div><h2>${d.t}</h2><p class="meta">${d.tag?`<b style="color:var(--red)">${d.tag}.</b> `:''}${d.q}. Dormir: ${d.z}.</p></div></div>
+ <div class="top"><div class="num">${d.i}<small>${d.w}</small></div><div><h2>${d.t}</h2><p class="meta">${d.tag?`<b style="color:var(--brick)">${d.tag}.</b> `:''}${d.q}. Dormir: ${d.z}.</p></div></div>
  <div class="pics n${d.im.length}">${d.im.map(pic).join('')}</div>
  <p style="font-size:18px">${d.k}</p>
  ${d.sw?`<div class="sw"><p>Os dias 31/12 e 09/01 são trocáveis. Escolha a ordem:</p><button data-s="0" aria-pressed="${!swap}">Lugano no 31, Verona no 09</button><button data-s="1" aria-pressed="${swap}">Verona no 31, Lugano no 09</button><p class="meta">Verona no 09 pega a liquidação. Verona no 31 sai mais barato, porque o carro já faz a Suíça no dia 09.</p></div>`:''}
@@ -19,7 +19,7 @@ const draw=()=>{
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.closest('section').id;swap=b.dataset.s==='1';set('swap',swap);draw();$(id).scrollIntoView({behavior:'instant'});spy()});
 };
 draw();
-$('nav').innerHTML='<a href="#falta">Falta</a>'+days().map(d=>`<a href="#dia-${d.i}"${iso(d.i)===today?' class="now"':''}>${d.i}<small>${iso(d.i)===today?'hoje':d.w.slice(0,3)}</small></a>`).join('')+'<a href="#compras">Compras</a><a href="#comer">Comer</a><a href="#dicas">Dicas</a>';
+$('nav').innerHTML='<a href="#falta">Falta</a>'+days().map(d=>`<a href="#dia-${d.i}"${iso(d.i)===today?' class="now"':''}>${d.i}<small>${iso(d.i)===today?'hoje':d.w.slice(0,3)}</small></a>`).join('')+'<a href="#compras">Compras</a><a href="#comer">Comer</a><a href="#dicas">Dicas</a><a href="#trilha">Trilha</a>';
 const spy=()=>{let c='';for(const a of $('nav').children){const e=document.querySelector(a.hash);if(e&&e.getBoundingClientRect().top<140)c=a}
  for(const a of $('nav').children){const on=a===c;if(on&&!a.classList.contains('on'))$('nav').scrollTo({left:a.offsetLeft-$('nav').clientWidth/2+a.clientWidth/2});a.classList.toggle('on',on)}};
 addEventListener('scroll',spy,{passive:true});
@@ -34,3 +34,5 @@ $('fl').onclick=e=>{if(e.target.tagName==='BUTTON'){city=e.target.textContent;ea
 const go=location.hash.length>1&&document.querySelector(location.hash)||$('dia-'+(+today.slice(8)));
 if(go&&(location.hash||today>='2026-12-29'&&today<='2027-01-09'))go.scrollIntoView({behavior:'instant'});
 spy();
+// O tocador do Spotify só carrega no site publicado; em outros lugares fica o link.
+if(location.hostname.endsWith('github.io'))$('tocador').innerHTML='<iframe title="Playlist no Spotify" src="https://open.spotify.com/embed/playlist/5Q6yMhmyn8gyE0vhTDf7xx" width="100%" height="352" style="border:0;border-radius:12px" loading="lazy" allow="encrypted-media; fullscreen"></iframe>';

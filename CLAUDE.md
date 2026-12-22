@@ -6,6 +6,7 @@ Site de viagem de um casal, Iago e Isabela, de 29/12/2026 a 09/01/2027, pelo nor
 - `index.html`: página, estilos e textos fixos (dicas, compras, rodapé).
 - `dados.js`: todo o conteúdo dos dias, restaurantes, lojas e fotos. Quase toda mudança é aqui.
 - `app.js`: monta a página, os links do Google Maps, o menu e as marcações.
+- `fontes/`: fontes do site, licença OFL.
 - `fotos/`: imagens do Wikimedia Commons.
 
 Não há build nem dependências. Para ver: `python3 -m http.server` e abrir `http://localhost:8000`.
@@ -23,7 +24,7 @@ Os dias 31/12 e 09/01 são trocáveis: `LUG` e `VER` guardam os dois passeios, e
 - Zermatt (07/01) segue "Ainda a confirmar" até o Iago dizer que fechou.
 
 ## Visual
-Cartaz de trem alpino: coral, ameixa e vermelho, Josefin Sans nos títulos e Figtree no texto. Funcionar em 360 px de largura, no claro e no escuro. Sem emojis.
+Sóbrio, nas cores da foto de Varenna: azul do lago, pedra clara, ocre só no botão da playlist e no rodapé, telha só nos avisos. Bodoni Moda nos títulos e números, Figtree no texto, as duas em `fontes/`. Linhas finas, cantos quase retos. Funcionar em 360 px de largura, no claro e no escuro. Sem emojis.
 
 ## Melhorias, em ordem
 1. Funcionar sem internet: service worker com página, dados e fotos.
