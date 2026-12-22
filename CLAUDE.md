@@ -5,6 +5,7 @@ Site de viagem de um casal, Iago e Isabela, de 29/12/2026 a 09/01/2027, pelo nor
 ## Arquivos
 - `index.html`: página, estilos e textos fixos (dicas, compras, rodapé).
 - `dados.js`: todo o conteúdo dos dias, restaurantes, lojas e fotos. Quase toda mudança é aqui.
+- `temas.js`: cores e desenho em linha de cada lugar.
 - `app.js`: monta a página, os links do Google Maps, o menu e as marcações.
 - `fontes/`: fontes do site, licença OFL.
 - `fotos/`: imagens do Wikimedia Commons.
@@ -12,7 +13,10 @@ Site de viagem de um casal, Iago e Isabela, de 29/12/2026 a 09/01/2027, pelo nor
 Não há build nem dependências. Para ver: `python3 -m http.server` e abrir `http://localhost:8000`.
 
 ## Campos de cada dia (`days` em dados.js)
-`i` dia, `w` dia da semana, `t` título, `im` fotos, `q` quem, `z` onde dormem, `k` resumo, `h` horários `[hora, título, nota, busca no Maps]`, `r` rotas `[nome, [paradas], modo]`, `a` pontos de atenção, `e` onde comer `[chave de E, nota]`, `n` noite a dois, `o` se sobrar tempo, `c` compras, `b` plano B.
+`i` dia, `w` dia da semana, `t` título, `im` fotos, `q` quem, `z` onde dormem, `k` resumo, `h` horários `[hora, título, nota, busca no Maps]`, `r` rotas `[nome, [paradas], modo]`, `a` pontos de atenção, `e` onde comer `[chave de E, nota]`, `n` noite a dois, `o` se sobrar tempo, `c` compras, `b` plano B, `tm` tema em temas.js, `p` lugares da previsão, chaves de `LUGAR`.
+
+## Painel "Agora"
+Relógios da Itália e de Brasília, próximo horário do dia e clima (Open-Meteo, sem chave, crédito obrigatório). "Hoje" segue o fuso da Itália. A última previsão fica no aparelho para uso sem sinal. Falha de rede nunca pode quebrar a página.
 
 Os dias 31/12 e 09/01 são trocáveis: `LUG` e `VER` guardam os dois passeios, e o botão da página inverte. Testar sempre as duas ordens.
 
@@ -24,16 +28,14 @@ Os dias 31/12 e 09/01 são trocáveis: `LUG` e `VER` guardam os dois passeios, e
 - Zermatt (07/01) segue "Ainda a confirmar" até o Iago dizer que fechou.
 
 ## Visual
-Sóbrio, nas cores da foto de Varenna: azul do lago, pedra clara, ocre só no botão da playlist e no rodapé, telha só nos avisos. Bodoni Moda nos títulos e números, Figtree no texto, as duas em `fontes/`. Linhas finas, cantos quase retos. Funcionar em 360 px de largura, no claro e no escuro. Sem emojis.
+Base sóbria, nas cores da foto de Varenna: azul do lago, pedra clara, ocre só no botão da playlist e no rodapé, telha só nos avisos. Bodoni Moda nos títulos e números, Figtree no texto, as duas em `fontes/`. Cada dia tem fundo de cabeçalho, destaque e desenho do lugar, definidos em `temas.js`. Linhas finas, cantos quase retos. Funcionar em 360 px de largura, no claro e no escuro. Sem emojis.
 
 ## Melhorias, em ordem
 1. Funcionar sem internet: service worker com página, dados e fotos.
 2. Ícone e manifesto para adicionar à tela inicial.
-3. Abrir direto no dia de hoje, com o próximo horário em destaque.
-4. Previsão do tempo por cidade (Open-Meteo, sem chave), com falha silenciosa sem sinal.
-5. Mapa por dia com as paradas numeradas (Leaflet), mantendo os botões do Google Maps.
-6. Fotos de inverno melhores para Lugano, Aosta e Pila.
-7. Reconferir horários de feriado (31/12, 01/01 e 06/01) e as reservas da lista "O que falta fechar".
+3. Mapa por dia com as paradas numeradas (Leaflet), mantendo os botões do Google Maps.
+4. Fotos de inverno melhores para Lugano, Aosta e Pila.
+5. Reconferir horários de feriado (31/12, 01/01 e 06/01) e as reservas da lista "O que falta fechar".
 
 ## Publicar
 GitHub Pages, branch `main`, pasta raiz. O `noindex` do `index.html` deve continuar.

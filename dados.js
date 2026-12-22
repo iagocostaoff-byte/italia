@@ -197,7 +197,14 @@ const S=[
 ['Suíça','Coop e Migros','Migros, Lugano centro','Chocolate suíço a preço de mercado.'],
 ['Suíça','Via Nassa, Lugano','Via Nassa, Lugano','Relógios e grifes. Para olhar.']];
 
-const LUG=car=>({t:'Bellinzona e Lugano',im:['bell','lug'],q:'Só vocês dois',k:'Castelos da Unesco de manhã e um lago suíço à tarde. '+(car?'De carro, com a vinheta já comprada para Zermatt.':'De trem, tudo na mesma linha.'),
+// Lugares da previsão do tempo: [nome, latitude, longitude, altitude em metros]
+const LUGAR={
+milao:['Milão',45.464,9.19,120],varenna:['Varenna',46.011,9.284,220],bellinzona:['Bellinzona',46.195,9.02,240],lugano:['Lugano',46.004,8.951,273],
+verona:['Verona',45.438,10.992,59],turim:['Turim',45.07,7.687,240],aosta:['Aosta',45.737,7.32,583],pila:['Pila',45.686,7.307,1800],
+courmayeur:['Courmayeur',45.797,6.969,1224],skyway:['Topo do Skyway',45.845,6.933,3466],zermatt:['Zermatt',46.021,7.749,1608],
+mandello:['Mandello',45.917,9.32,214],tirano:['Tirano',46.216,10.169,441],stmoritz:['St. Moritz',46.498,9.839,1822]};
+
+const LUG=car=>({tm:'castelo',p:['bellinzona','lugano'],t:'Bellinzona e Lugano',im:['bell','lug'],q:'Só vocês dois',k:'Castelos da Unesco de manhã e um lago suíço à tarde. '+(car?'De carro, com a vinheta já comprada para Zermatt.':'De trem, tudo na mesma linha.'),
 h:[car?['8h00','Saída de Milão de carro','1h30 até Bellinzona. Estacione perto da estação e faça tudo a pé.','Bellinzona stazione']:['8h00','Trem Milano Centrale → Bellinzona','Cerca de 1h40. Tomem café antes: na Suíça custa o dobro.','Milano Centrale'],
 ['9h50','Piazza Collegiata','Dez minutos a pé da estação, descendo a Viale Stazione. Entrem na igreja por 5 minutos.','Piazza Collegiata, Bellinzona'],
 ['10h05','Palazzo Civico e centro antigo','O pátio de três andares de arcos e as ruelas em volta da Piazza Nosetto.','Palazzo Civico, Bellinzona'],
@@ -215,7 +222,7 @@ a:['O Castelgrande só abre das 10h30 às 16h no inverno, com última entrada à
 o:['<b>Santa Maria delle Grazie</b>, em Bellinzona: afrescos do século XV, 15 minutos a pé do centro.','<b>Monte Brè:</b> funicular com vista de Lugano. Leva 2 horas e só cabe sem Bellinzona.','<b>Gandria:</b> vila pendurada no lago, de ônibus.'],
 e:[['manor','o mais em conta'],['tinera','sentado, até 14h30']],c:'Chocolate no Coop da estação de Bellinzona ou no Migros de Lugano, bem mais barato que nas lojas de turista.'});
 
-const VER=nye=>({t:'Verona',im:['ver'],q:'Só vocês dois',k:'Arena romana, a sacada da Julieta e o pôr do sol numa ponte de castelo.',
+const VER=nye=>({tm:'arena',p:['verona'],t:'Verona',im:['ver'],q:'Só vocês dois',k:'Arena romana, a sacada da Julieta e o pôr do sol numa ponte de castelo.',
 h:[['8h00','Trem Milano Centrale → Verona Porta Nuova','Rápido, 1h15. Regional, 1h50, por uns €12,50.','Milano Centrale'],
 ['9h50','Corso Porta Nuova','20 minutos a pé, em linha reta, até a Piazza Bra.','Portoni della Bra, Verona'],
 ['10h15','Arena di Verona','Do século I. 45 minutos, €12. Aberta das 9h às 19h.','Arena di Verona'],
@@ -236,7 +243,7 @@ e:[['duca','almoço até 14h30'],['sotto','sob as arcadas'],['font','boa e barat
 c:nye?'As liquidações do Vêneto só começam em 05/01, então hoje é só vitrine.':'Dia bom de compras: liquidação no Vêneto desde 05/01. Via Mazzini e Corso Porta Borsari.'});
 
 const days=()=>{const A=swap?VER(true):LUG(false), Z=swap?LUG(true):VER(false);return [
-{i:'29',n:["Galleria e Duomo iluminados, depois que as lojas fecham e a praça esvazia.", "Jantar no Nerino Dieci, com a massa finalizada na forma de queijo. Reserve."],w:'ter, dez',t:'Milão: Duomo, Galleria e Brera',im:['duomo','gal'],q:'Todos juntos',z:'Milão',k:'De manhã, resolver o guarda-roupa. À tarde, a Milão dos cartões-postais, quase toda a pé.',
+{i:'29',tm:'duomo',p:['milao'],n:["Galleria e Duomo iluminados, depois que as lojas fecham e a praça esvazia.", "Jantar no Nerino Dieci, com a massa finalizada na forma de queijo. Reserve."],w:'ter, dez',t:'Milão: Duomo, Galleria e Brera',im:['duomo','gal'],q:'Todos juntos',z:'Milão',k:'De manhã, resolver o guarda-roupa. À tarde, a Milão dos cartões-postais, quase toda a pé.',
 h:[['9h30','Decathlon e Corso Buenos Aires','M1 direto do Duomo até Lima. Tudo numa nota só, com passaporte, para o tax free.','Decathlon, Corso Buenos Aires, Milano'],
 ['12h00','Almoço perto do Duomo','Panzerotto do Luini em pé ou Trattoria da Pino sentado.','Panzerotti Luini, Milano'],
 ['13h00','Duomo e terraços','Catedral mais terraços: €22 de escada, €26 de elevador. Compre com hora marcada.','Duomo di Milano'],
@@ -252,7 +259,7 @@ o:['<b>Santa Maria presso San Satiro:</b> o fundo do altar é ilusão de ótica.
 e:[['luini','almoço de rua'],['pino','almoço sentado'],['burla','almoço, perto do Castelo'],['sabb','jantar barato'],['abele','jantar, risoto'],['nerino','jantar a dois']],
 c:'Mercado de Natal na Piazza Duomo até 06/01, das 9h às 21h. Brechós da Via Mora: hoje ou amanhã, porque a SQUAD fecha em 31/12.',b:'Chuva forte? Troque Brera pela Pinacoteca di Brera ou pelos andares da Rinascente, com vista do Duomo.'},
 
-{i:'30',n:["Mesa para dois na Confine, às 20h30.", "Antes dela, vinho quente no mercado de Natal do Duomo, que fecha às 21h."],w:'qua, dez',t:'Lago de Como: Varenna e Bellagio',im:['var'],q:'Todos juntos',z:'Milão',k:'Duas vilas no meio do lago, ligadas por um barco de 15 minutos.',
+{i:'30',tm:'lago',p:['varenna','milao'],n:["Mesa para dois na Confine, às 20h30.", "Antes dela, vinho quente no mercado de Natal do Duomo, que fecha às 21h."],w:'qua, dez',t:'Lago de Como: Varenna e Bellagio',im:['var'],q:'Todos juntos',z:'Milão',k:'Duas vilas no meio do lago, ligadas por um barco de 15 minutos.',
 h:[['9h00','Trem Milano Centrale → Varenna-Esino','Cerca de 1h10. Sente do lado esquerdo: é o lado do lago.','Milano Centrale'],
 ['10h20','Passeggiata degli Innamorati','Passarela vermelha sobre a água, da estação ao centro.','Passeggiata degli Innamorati, Varenna'],
 ['11h00','Riva Garibaldi e Piazza San Giorgio','Casas coloridas, escadinhas e a igreja do século XIV.','Piazza San Giorgio, Varenna'],
@@ -268,13 +275,13 @@ o:['<b>Fiumelatte:</b> o rio mais curto da Itália, 20 minutos a pé de Varenna.
 e:[['scarp','almoço, massa fresca'],['sole','almoço, pizza'],['molo','café com vista'],['confine','jantar, com reserva']],
 b:'Neblina ou barco parado? Fiquem em Varenna e parem em Lecco na volta. Ou troquem tudo pela cidade de Como, que funciona o ano todo, com o funicular de Brunate.'},
 
-{...A,i:'31',n:["A primeira foto de 2027 dos dois, com o Duomo ao fundo."],w:'qui, dez',t:A.t.replace(' e ',', ')+' e Réveillon',z:'Milão',sw:1,q:'Dia só de vocês; virada com a família',
+{...A,i:'31',p:[...A.p,'milao'],n:["A primeira foto de 2027 dos dois, com o Duomo ao fundo."],w:'qui, dez',t:A.t.replace(' e ',', ')+' e Réveillon',z:'Milão',sw:1,q:'Dia só de vocês; virada com a família',
 h:[...A.h,['19h00','Jantar cedo','Só com reserva: a maioria tem menu fechado hoje.'],['20h30','Buon Anno Milano!, na Piazza Duomo','Música a partir das 20h30. Das 22h30 às 23h30 cantam FreshMula, Paola & Chiara, Rkomi e Rose Villain.','Piazza del Duomo, Milano'],['0h00','Virada','Contagem com Albertino. A festa vai até perto de 1h45.']],
 a:[...A.a,'Duomo: o QR code é nominal e não garante a entrada automática. Cheguem cedo.','Nada de garrafa de vidro nem mochila grande. Combinem um ponto de encontro.'],
 e:[...A.e,['cant','jantar, confirme o menu do dia'],['riso','jantar, confirme o menu do dia']],
 b:'Sem reserva para o Duomo? Vejam a virada no Castelo Sforzesco ou na Darsena, ou façam a ceia em casa com a família. Confine, Nerino Dieci e La Colonna fecham hoje.'},
 
-{i:'1',n:["Luci d'Artista de mãos dadas, da Via Po até o rio.", "A ponte da Gran Madre, com as luzes refletidas no Pó."],w:'sex, jan',t:'Turim: faraós e luzes',im:['egi'],q:'Todos juntos',z:'Turim',k:'Dia de acordar tarde. É feriado, mas os museus abrem à tarde.',
+{i:'1',tm:'egito',p:['milao','turim'],n:["Luci d'Artista de mãos dadas, da Via Po até o rio.", "A ponte da Gran Madre, com as luzes refletidas no Pó."],w:'sex, jan',t:'Turim: faraós e luzes',im:['egi'],q:'Todos juntos',z:'Turim',k:'Dia de acordar tarde. É feriado, mas os museus abrem à tarde.',
 h:[['11h00','Trem Milão → Turim','Cerca de 1h. Compre antes: feriado tem menos trens.','Milano Centrale'],
 ['12h30','Malas no hotel e almoço','A linha 1 do metrô liga o hotel ao centro.'],
 ['14h30','Museu Egípcio','Um dos maiores do mundo no tema. Horário divulgado para hoje: 9h às 20h. Conte 2h30.','Museo Egizio, Torino'],
@@ -288,7 +295,7 @@ o:['<b>Mole e Museu do Cinema:</b> hoje das 14h às 21h, se o Egípcio falhar.',
 e:[['savona','jantar, abre todos os dias'],['sere','jantar, ligue antes'],['march','gelato']],
 c:'Lojas quase todas fechadas, e a liquidação do Piemonte só começa em 05/01.',b:'Cansados da virada? Só Luci d\'Artista e jantar. O Egípcio cabe amanhã, das 9h às 20h.'},
 
-{i:'2',n:["Monte dei Cappuccini à noite: é a vista da foto de hoje. 25 minutos a pé da Mole, ou um táxi curto.", "Jantar na Antiche Sere, se conseguirem a mesa."],w:'sáb, jan',t:'Turim: antiguidades, café e a Mole',im:['mole'],q:'Todos juntos',z:'Turim',k:'Feira de antiguidades de manhã e a cidade inteira aos pés de vocês no fim da tarde.',
+{i:'2',tm:'mole',p:['turim'],n:["Monte dei Cappuccini à noite: é a vista da foto de hoje. 25 minutos a pé da Mole, ou um táxi curto.", "Jantar na Antiche Sere, se conseguirem a mesa."],w:'sáb, jan',t:'Turim: antiguidades, café e a Mole',im:['mole'],q:'Todos juntos',z:'Turim',k:'Feira de antiguidades de manhã e a cidade inteira aos pés de vocês no fim da tarde.',
 h:[['9h30','Mercado Balôn','Antiguidades, discos, placas e esquisitices. Só aos sábados.','Balon, Via Borgo Dora, Torino'],
 ['10h45','Porta Palazzo','Um dos maiores mercados ao ar livre da Europa.','Mercato di Porta Palazzo, Torino'],
 ['11h15','Museo Lavazza','História do café com degustação. Hoje das 10h às 18h.','Museo Lavazza, Via Bologna 32, Torino'],
@@ -303,7 +310,7 @@ o:['<b>Fetta di Polenta:</b> prédio com 54 cm na ponta mais fina. Corso San Mau
 e:[['valenza','almoço'],['bicerin','à tarde'],['sere','jantar especial'],['scan','jantar, plano B'],['sesto','pizza'],['borgh','agnolotti']],
 c:'Chocolate no Guido Gobino e brechós na Via dei Mercanti e na Via Giolitti. Sem liquidação ainda.',b:'Chuva? Lavazza de manhã, Mole à tarde e as arcadas da Via Po, que cobrem quilômetros.'},
 
-{i:'3',n:["Reencontro na Piazza San Carlo, com chocolate quente debaixo das arcadas."],w:'dom, jan',t:'San Siro para ele, palácio para ela',im:['reale'],q:'Iago em Milão; Isabela e a família em Turim',z:'Turim',k:'Inter x Sassuolo às 12h30. Em Turim, os Musei Reali são grátis neste domingo.',
+{i:'3',tm:'palacio',p:['turim','milao'],n:["Reencontro na Piazza San Carlo, com chocolate quente debaixo das arcadas."],w:'dom, jan',t:'San Siro para ele, palácio para ela',im:['reale'],q:'Iago em Milão; Isabela e a família em Turim',z:'Turim',k:'Inter x Sassuolo às 12h30. Em Turim, os Musei Reali são grátis neste domingo.',
 h:[['10h00','Isabela: Musei Reali','Palazzo Reale, Armeria, Galleria Sabauda e Capela do Sudário. Das 9h às 19h.','Musei Reali, Torino'],
 ['13h00','Isabela: almoço no centro','Porto di Savona ou Scannabue, abertos no domingo.','Porto di Savona, Torino'],
 ['15h00','Isabela: Lingotto','Pista 500 no telhado da antiga Fiat e Eataly ao lado. 10 minutos de metrô.','Pista 500, Lingotto, Torino'],
@@ -320,7 +327,7 @@ o:['<b>Superga:</b> basílica no morro, com a cidade e os Alpes. Suba no bondinh
 e:[['savona','almoço da Isabela'],['eataly','no Lingotto'],['luce','café do Iago'],['scan','jantar tarde, reserve']],
 c:'Eataly Lingotto para levar comida: massas, chocolate e café.'},
 
-{i:'4',n:["Telecabine à noite e jantar em Pila, com as luzes de Aosta lá embaixo. €8 ida e volta, até 23h30. Só hoje e amanhã."],w:'seg, jan',t:'Turim → Aosta e primeira neve',im:['aosta'],q:'Todos juntos. Vocês de carro',z:'Aosta, até 07/01',k:'Estrada entre castelos, neve à tarde e ruínas romanas à noite.',
+{i:'4',tm:'arco',p:['turim','aosta','pila'],n:["Telecabine à noite e jantar em Pila, com as luzes de Aosta lá embaixo. €8 ida e volta, até 23h30. Só hoje e amanhã."],w:'seg, jan',t:'Turim → Aosta e primeira neve',im:['aosta'],q:'Todos juntos. Vocês de carro',z:'Aosta, até 07/01',k:'Estrada entre castelos, neve à tarde e ruínas romanas à noite.',
 h:[['8h30','Turim → Aosta','1h30 de carro. O Forte di Bard aparece na estrada.','Forte di Bard'],
 ['11h00','Malas no hotel e mercado','Compre lanche e água para os dias de montanha.'],
 ['12h30','Telecabine Aosta → Pila','18 minutos, saindo da cidade.','Telecabina Aosta Pila'],
@@ -335,7 +342,7 @@ o:["<b>Claustro de Sant'Orso:</b> capitéis medievais esculpidos.",'<b>Criptopor
 e:[['nando','o clássico'],['prae','carbonada'],['vache','carnes e fonduta'],['barvin','pequena, reserve']],
 c:'O Vale de Aosta é a primeira região em liquidação, desde 02/01. Roupa de montanha, luvas e botas com desconto antes do resto da Itália.',b:'Cansados da estrada? Pulem Pila e fiquem no centro a pé. O dia 06 já é inteiro de esqui.'},
 
-{i:'5',n:["Aosta romana iluminada, do Arco de Augusto ao Teatro.", "Última noite da telecabine noturna, se não subiram ontem."],w:'ter, jan',t:'Skyway Monte Bianco e Courmayeur',im:['sky'],q:'Todos juntos',z:'Aosta',k:'A 3.466 metros, ao lado do Mont Blanc. Em dia limpo, o Matterhorn aparece no horizonte.',
+{i:'5',tm:'cabo',p:['aosta','courmayeur','skyway'],n:["Aosta romana iluminada, do Arco de Augusto ao Teatro.", "Última noite da telecabine noturna, se não subiram ontem."],w:'ter, jan',t:'Skyway Monte Bianco e Courmayeur',im:['sky'],q:'Todos juntos',z:'Aosta',k:'A 3.466 metros, ao lado do Mont Blanc. Em dia limpo, o Matterhorn aparece no horizonte.',
 h:[['8h00','Aosta → Courmayeur','40 minutos de carro ou 1h de ônibus.','Skyway Monte Bianco, Courmayeur'],
 ['9h00','Subida a Punta Helbronner','A cabine gira 360°. São até 1h30 no topo, com terraço panorâmico.','Punta Helbronner'],
 ['11h00','Pavillon','A estação do meio, a 2.173 m, incluída no bilhete.','Pavillon du Mont Fréty'],
@@ -349,7 +356,7 @@ o:['<b>QC Terme Pré-Saint-Didier:</b> piscinas quentes na neve, a partir de uns
 e:[['padella','almoço sem pressa'],['pommier','almoço, raclette'],['terr','almoço, até 14h'],['oca','jantar em Aosta'],['calvino','jantar mais barato']],
 c:'Courmayeur é cara mesmo com desconto. O calçadão de Aosta rende mais.',b:'Vento fechou o Skyway? Vão para Pila hoje e deixem o Skyway para amanhã.'},
 
-{i:'6',n:["Fonduta para dois perto da lareira da Osteria da Nando. Abre no feriado."],w:'qua, jan',t:'Esqui em Pila',im:['pila'],q:'Todos juntos',z:'Aosta',k:'Um dia inteiro nas pistas fáceis, com os Alpes em volta. É feriado de Reis.',
+{i:'6',tm:'pista',p:['aosta','pila'],n:["Fonduta para dois perto da lareira da Osteria da Nando. Abre no feriado."],w:'qua, jan',t:'Esqui em Pila',im:['pila'],q:'Todos juntos',z:'Aosta',k:'Um dia inteiro nas pistas fáceis, com os Alpes em volta. É feriado de Reis.',
 h:[['8h15','Telecabine','Compre o passe online antes: feriado tem fila.','Telecabina Aosta Pila'],
 ['9h00','Aluguel','Esqui, bota e capacete, uns €25 a €40.','Noleggio sci Pila, Gressan'],
 ['9h30','Aula em grupo','Uma ou duas horas mudam o dia de quem nunca esquiou.','Scuola di Sci Pila'],
@@ -363,7 +370,7 @@ o:['<b>Trenó ou caminhada</b> na neve, para quem cansar.','<b>Telecabine Pila�
 e:[['soleil','almoço'],['maestri','almoço'],['nando','jantar, aberto no feriado'],['calvino','jantar com pizza'],['oca','jantar']],
 b:'Se o Skyway escorregou para hoje, garanta o ingresso na véspera. Pila aguenta céu fechado.'},
 
-{i:'7',n:["O jantar dos 7 anos em Mandello, de frente para o lago. Reserve e avise que é comemoração.", "Depois, a orla a pé até o porto."],w:'qui, jan',t:'Zermatt, 7 anos de vocês',im:['zer'],q:'Só vocês dois',z:'Lago de Como',tag:'Ainda a confirmar',k:'O Matterhorn de frente, uma vila sem carros e jantar na beira do lago.',
+{i:'7',tm:'matterhorn',p:['aosta','zermatt','mandello'],n:["O jantar dos 7 anos em Mandello, de frente para o lago. Reserve e avise que é comemoração.", "Depois, a orla a pé até o porto."],w:'qui, jan',t:'Zermatt, 7 anos de vocês',im:['zer'],q:'Só vocês dois',z:'Lago de Como',tag:'Ainda a confirmar',k:'O Matterhorn de frente, uma vila sem carros e jantar na beira do lago.',
 h:[['8h00','Saída de Aosta','Túnel do Gran San Bernardo, Martigny e Visp. Cerca de 2h35.','Traforo del Gran San Bernardo'],
 ['10h40','Täsch','Deixe o carro (uns €18) e suba de trem, 12 minutos.','Matterhorn Terminal Täsch'],
 ['11h15','Bahnhofstrasse','A rua principal, com relógios, chocolate e carrinhos elétricos.','Bahnhofstrasse, Zermatt'],
@@ -382,7 +389,7 @@ o:['<b>Gornergrat:</b> uns CHF 96 e 2 horas. Vocês já terão feito o Skyway.',
 e:[['coopz','almoço'],['sali','jantar, das 18h30 às 22h'],['giard','jantar'],['rosalba','pizza']],
 c:'Chocolate no Coop de Zermatt, e o ímã do Matterhorn.',b:'Nevasca ou cansaço? Vão de Aosta direto para o lago, umas 3 horas, com almoço em Lecco e tarde em Mandello. Se o Simplon fechar com vocês na Suíça, durmam em Brig ou Täsch.'},
 
-{i:'8',n:["Noite curta: um doce perto do hotel e descanso, depois de um dia inteiro de trem."],w:'sex, jan',t:'Trem do Bernina até St. Moritz',im:['ber'],q:'Todos juntos',z:'Milão',k:'Geleiras, um viaduto em espiral e um lago congelado, num trem vermelho.',
+{i:'8',tm:'viaduto',p:['mandello','tirano','stmoritz','milao'],n:["Noite curta: um doce perto do hotel e descanso, depois de um dia inteiro de trem."],w:'sex, jan',t:'Trem do Bernina até St. Moritz',im:['ber'],q:'Todos juntos',z:'Milão',k:'Geleiras, um viaduto em espiral e um lago congelado, num trem vermelho.',
 h:[['7h25','Lago → Tirano de carro','Cerca de 1h45. Café na estrada.','Tirano stazione'],
 ['10h00','Trem regional para St. Moritz','2h15, uns CHF 31 por trecho. Confirme o horário com a família.','Tirano stazione RhB'],
 ['10h20','Viaduto de Brusio','O trem dá uma volta completa sobre si mesmo.','Kreisviadukt Brusio'],
@@ -399,7 +406,7 @@ o:['<b>Descer em Alp Grüm</b> por 1 hora, a 2.091 m. Para muita gente vale mais
 e:[['hans','café em St. Moritz'],['merizzi','pizzoccheri às 17h30'],['valt','se ficarem até as 19h']],
 c:'Bresaola e bitto em Tirano. Vai bem na mala despachada.',b:'Dia curto ou cansaço? Vão só até Alp Grüm e voltem. É o trecho mais bonito e poupa umas 2 horas.'},
 
-{...Z,i:'9',n:["Volta pelo Duomo iluminado, para se despedir de Milão."],w:'sáb, jan',z:'Milão',sw:1,k:Z.k+' Último dia juntos na Itália.',h:[...Z.h,['20h00','Jantar de despedida em Milão','Com a família. Reserve.'],['22h00','Malas prontas','Isabela sai cedo amanhã.']],
+{...Z,i:'9',p:[...Z.p,'milao'],n:["Volta pelo Duomo iluminado, para se despedir de Milão."],w:'sáb, jan',z:'Milão',sw:1,k:Z.k+' Último dia juntos na Itália.',h:[...Z.h,['20h00','Jantar de despedida em Milão','Com a família. Reserve.'],['22h00','Malas prontas','Isabela sai cedo amanhã.']],
 e:[...Z.e,['milanese','jantar, já reaberta'],['colonna','jantar'],['abele','jantar, a partir das 20h']],
 b:swap?'Tempo ruim nos Alpes? Fiquem em Milão: liquidação no Corso Buenos Aires e a Pinacoteca di Brera.':'Sem pique para o trem? Fiquem em Milão: liquidação no Corso Buenos Aires, Brera e um almoço demorado. Ou Bergamo Alta, a 50 minutos.'}
 ]};
