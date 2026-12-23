@@ -210,7 +210,7 @@ const LUGAR={
 amsterda:['Amsterdã',52.373,4.893,0,[1,6]],como:['Como',45.81,9.085,205,[0,8]],
 milao:['Milão',45.464,9.19,120,[0,8]],varenna:['Varenna',46.011,9.284,220,[1,8]],bellinzona:['Bellinzona',46.195,9.02,240,[-1,7]],lugano:['Lugano',46.004,8.951,273,[0,8]],
 verona:['Verona',45.438,10.992,59,[0,8]],turim:['Turim',45.07,7.687,240,[0,8]],aosta:['Aosta',45.737,7.32,583,[-5,5]],pila:['Pila',45.686,7.307,1800,[-10,0]],
-courmayeur:['Courmayeur',45.797,6.969,1224,[-8,2]],skyway:['Topo do Skyway',45.845,6.933,3466,[-15,-8]],zermatt:['Zermatt',46.021,7.749,1608,[-10,0]],
+courmayeur:['Courmayeur',45.797,6.969,1224,[-8,2]],skyway:['Skyway',45.845,6.933,3466,[-15,-8]],zermatt:['Zermatt',46.021,7.749,1608,[-10,0]],
 mandello:['Mandello',45.917,9.32,214,[1,8]],tirano:['Tirano',46.216,10.169,441,[-3,6]],stmoritz:['St. Moritz',46.498,9.839,1822,[-15,-5]]};
 
 const LUG=car=>({tm:'castelo',p:['bellinzona','lugano'],t:'Bellinzona e Lugano',im:['bell','lug'],q:'Só vocês dois',k:'Castelos da Unesco de manhã e um lago suíço à tarde. '+(car?'De carro, com a vinheta já comprada para Zermatt.':'De trem, tudo na mesma linha.'),

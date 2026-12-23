@@ -27,7 +27,7 @@ const dia=i=>{const D=days(),n=D.findIndex(d=>d.i===i),d=D[n],ant=D[n-1],prox=D[
  $('v-dia').style.cssText=cores(d.tm);
  $('fita').innerHTML=D.map(x=>`<a href="#dia-${x.i}" class="${x.i===i?'on':''}${iso(x.i)===today?' now':''}"${x.i===i?' aria-current="page"':''}>${x.i}<small>${x.w.slice(0,3)}</small></a>`).join('');
  const f=$('fita').querySelector('.on');$('fita').scrollLeft=f.offsetLeft-$('fita').clientWidth/2+f.clientWidth/2;
- $('dia').innerHTML=`<header class="foto dcab">${fundo(d.im[0])}<div class="in"><div><strong>${d.i}</strong><h1>${d.t}</h1></div><p>${d.k}</p><p>${d.tag?`<b>${d.tag}.</b> `:''}${d.q}.${d.z?` Dormir: ${d.z}.`:''}</p><div class="wx" data-dia="${d.i}"></div></div></header>
+ $('dia').innerHTML=`<section class="topo" aria-label="Clima do dia"><div class="in wx" data-dia="${d.i}"></div></section><header class="foto dcab">${fundo(d.im[0])}<div class="in"><div><strong>${d.i}</strong><h1>${d.t}</h1></div><p>${d.k}</p><p>${d.tag?`<b>${d.tag}.</b> `:''}${d.q}.${d.z?` Dormir: ${d.z}.`:''}</p></div></header>
  <div class="in"><div class="abas" role="tablist">${['Roteiro','Comer e noite','Extras'].map((t,k)=>`<button role="tab" data-aba="${k}">${t}</button>`).join('')}</div>
  <div class="pn dois" role="tabpanel"><ol class="tl">${d.h.map(([h,t,o,q])=>`<li data-h="${h}"><time>${h}</time><div><b>${q?L(q,t):t}</b>${o?`<span>${o}</span>`:''}</div></li>`).join('')}</ol>
  <div class="gap"><div class="go"><h3>Rotas no Google Maps</h3>${d.r.map(([t,a,m])=>`<a href="${dir(a,m)}" target="_blank" rel="noopener">${PINO}${t}</a>`).join('')}</div><div class="at"><h3>Pontos de atenção</h3>${ul(d.a)}</div>${d.sw?'<div class="troca" data-troca></div>':''}${d.im.slice(1).map(k=>`<figure><img src="${IMG[k][0]}" alt="${IMG[k][1]}" loading="lazy"><figcaption>${cred(k)}</figcaption></figure>`).join('')}</div></div>
@@ -56,7 +56,7 @@ const busca=async()=>{
 const previsao=(k,dia)=>{const d=clima?.l[k]?.d,i=d?d.time.indexOf(dia):-1;return i<0||d.temperature_2m_max[i]==null?null:{c:d.weather_code[i],mx:d.temperature_2m_max[i],mn:d.temperature_2m_min[i],ch:d.precipitation_probability_max[i],nv:d.snowfall_sum[i]}};
 const tipico=k=>LUGAR[k][4];
 const tempo=()=>document.querySelectorAll('[data-dia]').forEach(e=>{const d=days().find(x=>x.i===e.dataset.dia),t=iso(d.i);
- e.innerHTML=d.p.map(k=>{const p=previsao(k,t),n=`<b>${LUGAR[k][0]}</b>`;return p?`<div>${ico(p.c)}<p>${n} ${gr(p.mn)} a ${gr(p.mx)}<br>${ceu(p.c)[1]}${p.nv>=.5?`, ${Math.round(p.nv)||1} cm de neve`:p.ch>=30?`, ${p.ch}% de chance de chuva ou neve`:''}</p></div>`:`<div><p>${n} ${gr(tipico(k)[0])} a ${gr(tipico(k)[1])}<br>típico de janeiro</p></div>`}).join('')});
+ e.innerHTML=d.p.map(k=>{const p=previsao(k,t),n=`<b>${LUGAR[k][0]}</b>`;return p?`<div>${ico(p.c)}<p>${n} <span class="tp">${gr(p.mn)} a ${gr(p.mx)}</span><br>${ceu(p.c)[1]}${p.nv>=.5?`, ${Math.round(p.nv)||1} cm de neve`:p.ch>=30?`, ${p.ch}% chuva ou neve`:''}</p></div>`:`<div><p>${n} <span class="tp">${gr(tipico(k)[0])} a ${gr(tipico(k)[1])}</span><br>típico de janeiro</p></div>`}).join('')});
 const FIM='2027-01-10';
 const min=z=>{const[h,m]=hora(z).split(':');return +h*60+ +m}, emMin=x=>{const[h,n]=x.split('h');return(+h||24)*60+ +n};
 const proximo=d=>iso(d.i)===today?d.h.filter(x=>emMin(x[0])>=min('Europe/Rome')).sort((a,b)=>emMin(a[0])-emMin(b[0]))[0]:null;

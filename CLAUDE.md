@@ -16,7 +16,7 @@ Não há build nem dependências. Para ver: `python3 -m http.server` e abrir `ht
 `i` dia, `w` dia da semana, `t` título, `im` fotos, `q` quem, `z` onde dormem, `k` resumo, `h` horários `[hora, título, nota, busca no Maps]`, `r` rotas `[nome, [paradas], modo]`, `a` pontos de atenção, `e` onde comer `[chave de E, nota]`, `n` noite a dois, `o` se sobrar tempo, `c` compras, `b` plano B, `tm` tema em temas.js, `p` lugares da previsão, chaves de `LUGAR`.
 
 ## Telas
-Funciona como um app, com endereço por tela: `#hoje`, `#roteiro`, `#dia-29`, `#comer`, `#compras`, `#dicas`. Menu fixo embaixo no celular e no topo no computador. Cada dia tem três abas: Roteiro, Comer e noite, Extras.
+Funciona como um app, com endereço por tela: `#hoje`, `#roteiro`, `#dia-29`, `#comer`, `#compras`, `#dicas`. Menu fixo embaixo no celular e no topo no computador. Ao abrir um dia, o clima vem primeiro, acima da foto. Cada dia tem três abas: Roteiro, Comer e noite, Extras.
 
 A tela Hoje traz relógios da Itália e do Brasil, próximo horário e clima (Open-Meteo, sem chave, crédito obrigatório). "Hoje" segue o fuso da Itália. A última previsão fica no aparelho para uso sem sinal; sem previsão, aparece a faixa típica de janeiro. Falha de rede nunca pode quebrar a página.
 
