@@ -3,40 +3,39 @@ const $=i=>document.getElementById(i), map=q=>'https://www.google.com/maps/searc
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const dir=(a,m='walking')=>'https://www.google.com/maps/dir/?api=1&travelmode='+m+'&origin='+encodeURIComponent(a[0])+'&destination='+encodeURIComponent(a.at(-1))+(a.length>2?'&waypoints='+encodeURIComponent(a.slice(1,-1).join('|')):'');
 
-let swap=get('swap',false);
+let swap=get('swap',false), aba=0;
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>', box=(t,a)=>a?.length?`<div><h3>${t}</h3>${ul(a)}</div>`:'', L=(q,t)=>`<a href="${map(q)}" target="_blank" rel="noopener">${t}</a>`;
 const iso=i=>+i>20?`2026-12-${i}`:`2027-01-${i.padStart(2,'0')}`;
 // "Hoje" segue o relógio da Itália, não o do aparelho.
 const hoje=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const hora=(tz,d=new Date())=>new Intl.DateTimeFormat('pt-BR',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
 let today=hoje();
-const pic=k=>{const p=IMG[k];return `<figure><img src="${p[0]}" alt="${p[1]}" loading="lazy"><figcaption>${p[1]}. Foto: <a href="${p[4]}" target="_blank" rel="noopener">${p[2]}</a>, ${p[3]}, recortada</figcaption></figure>`};
-const draw=()=>{
- $('days').innerHTML=days().map(d=>`<section class="day" id="dia-${d.i}" style="${cores(d.tm)}">
- <header class="cab"><div class="in"><div class="top"><div class="num">${d.i}<small>${d.w}</small></div><div><h2>${d.t}</h2><p class="meta">${d.tag?`<b>${d.tag}.</b> `:''}${d.q}. Dormir: ${d.z}.</p></div></div>${desenho(d.tm)}<div class="wx" data-dia="${d.i}"></div></div></header>
- <div class="band"><div class="in">
- <div class="pics n${d.im.length}">${d.im.map(pic).join('')}</div>
- <p style="font-size:18px">${d.k}</p>
- ${d.sw?`<div class="sw"><p>Os dias 31/12 e 09/01 são trocáveis. Escolha a ordem:</p><button data-s="0" aria-pressed="${!swap}">Lugano no 31, Verona no 09</button><button data-s="1" aria-pressed="${swap}">Verona no 31, Lugano no 09</button><p class="meta">Verona no 09 pega a liquidação. Verona no 31 sai mais barato, porque o carro já faz a Suíça no dia 09.</p></div>`:''}
- <div class="cols"><div><ol class="tl">${d.h.map(([h,t,o,q])=>`<li><time>${h}</time><div><b>${q?L(q,t):t}</b>${o?`<span>${o}</span>`:''}</div></li>`).join('')}</ol>
- <div class="go">${d.r.map(([t,a,m])=>`<a href="${dir(a,m)}" target="_blank" rel="noopener">Abrir no Maps: ${t}</a>`).join('')}</div></div>
- <div class="side"><div class="at"><h3>Pontos de atenção</h3>${ul(d.a)}</div>${box('Onde comer hoje',d.e.map(([k,s])=>`<b>${L(E[k][2],E[k][1])}</b>: ${s}`))}${box('Noite a dois',d.n)}${box('Se sobrar tempo',d.o)}${d.c?`<div><h3>Compras</h3><p>${d.c}</p></div>`:''}${d.b?`<div class="b"><h3>Plano B</h3><p>${d.b}</p></div>`:''}</div></div></div></div></section>`).join('');
- document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.closest('section').id;swap=b.dataset.s==='1';set('swap',swap);draw();menu();tempo();agora();$(id).scrollIntoView({behavior:'instant'});spy()});
-};
-draw();
-const menu=()=>$('nav').innerHTML='<a href="#agora">Agora</a><a href="#falta">Falta</a>'+days().map(d=>`<a href="#dia-${d.i}" style="${cores(d.tm)}"${iso(d.i)===today?' class="now"':''}>${d.i}<small>${iso(d.i)===today?'hoje':d.w.slice(0,3)}</small></a>`).join('')+'<a href="#compras">Compras</a><a href="#comer">Comer</a><a href="#dicas">Dicas</a><a href="#trilha">Trilha</a>';
-menu();
-const spy=()=>{let c='';for(const a of $('nav').children){const e=document.querySelector(a.hash);if(e&&e.getBoundingClientRect().top<140)c=a}
- for(const a of $('nav').children){const on=a===c;if(on&&!a.classList.contains('on'))$('nav').scrollTo({left:a.offsetLeft-$('nav').clientWidth/2+a.clientWidth/2});a.classList.toggle('on',on)}};
-addEventListener('scroll',spy,{passive:true});
-const done=get('feito',{});
-$('todo').innerHTML=TODO.map(([k,t])=>`<label><input type="checkbox" id="t-${k}"${done[k]?' checked':''}><span>${t}</span></label>`).join('');
-$('todo').onchange=e=>{done[e.target.id.slice(2)]=e.target.checked;set('feito',done)};
-$('lojas').innerHTML=[...new Set(S.map(s=>s[0]))].map(c=>`<div><h3>${c}</h3>${ul(S.filter(s=>s[0]===c).map(s=>`<b>${L(s[2],s[1])}</b>: ${s[3]}`))}</div>`).join('');
-let city='Todas';const eat=()=>{const v=Object.values(E);
- $('fl').innerHTML=['Todas',...new Set(v.map(e=>e[0]))].map(c=>`<button aria-pressed="${c===city}">${c}</button>`).join('');
- $('gr').innerHTML=v.filter(e=>city==='Todas'||e[0]===city).map(e=>`<article><h3>${L(e[2],e[1])}</h3><small>${e[3]}</small><p>${e[4]}</p></article>`).join('')};
-$('fl').onclick=e=>{if(e.target.tagName==='BUTTON'){city=e.target.textContent;eat()}};eat();
+const cred=k=>{const p=IMG[k];return `${p[1]}. Foto: <a href="${p[4]}" target="_blank" rel="noopener">${p[2]}</a>, ${p[3]}, recortada`};
+const POS={var:'60% 80%',zer:'35% 50%',mole:'65% 50%',ber:'65% 50%',ver:'50% 60%'};
+const fundo=k=>`<img src="${IMG[k][0]}" alt="" style="object-position:${POS[k]||'50% 50%'}">`;
+const PINO='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 22s7-7.500 7-12.500a7 7 0 0 0-14 0C5 14.500 12 22 12 22M12 7a2.500 2.500 0 1 0 .1 0"/></svg>';
+
+// TROCA DOS DIAS 31/12 E 09/01
+const trocas=()=>document.querySelectorAll('[data-troca]').forEach(e=>{e.innerHTML=`<h3>Trocar o dia 31 com o dia 09</h3><p>${swap?'Verona no 31 sai mais barato: o carro já faz a Suíça no dia 09.':'Verona no 09 pega as liquidações, que começam em 05/01.'}</p><div class="op">${[['Bellinzona e Lugano','Verona'],['Verona','Bellinzona e Lugano']].map(([x,y],i)=>`<button data-s="${i}" aria-pressed="${swap===!!i}"><b>31/12</b>${x}<b style="margin-top:6px">09/01</b>${y}</button>`).join('')}</div>`});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){swap=b.dataset.s==='1';set('swap',swap);const y=scrollY;tela();scrollTo(0,y)}
+ const t=e.target.closest('[data-aba]');if(t){aba=+t.dataset.aba;abas()}});
+const abas=()=>{document.querySelectorAll('[data-aba]').forEach((b,i)=>b.setAttribute('aria-selected',i===aba));document.querySelectorAll('.pn').forEach((p,i)=>p.hidden=i!==aba)};
+
+const lista=()=>$('dias').innerHTML=days().map(d=>`<a class="foto${iso(d.i)===today?' hj':''}" href="#dia-${d.i}" style="${cores(d.tm)}">${fundo(d.im[0])}<div><strong>${d.i}</strong><span><small>${iso(d.i)===today?'Hoje':d.w}</small><h2>${d.t}</h2></span></div></a>`).join('');
+
+const dia=i=>{const D=days(),n=D.findIndex(d=>d.i===i),d=D[n],ant=D[n-1],prox=D[n+1];
+ $('v-dia').style.cssText=cores(d.tm);
+ $('fita').innerHTML=D.map(x=>`<a href="#dia-${x.i}" class="${x.i===i?'on':''}${iso(x.i)===today?' now':''}"${x.i===i?' aria-current="page"':''}>${x.i}<small>${x.w.slice(0,3)}</small></a>`).join('');
+ const f=$('fita').querySelector('.on');$('fita').scrollLeft=f.offsetLeft-$('fita').clientWidth/2+f.clientWidth/2;
+ $('dia').innerHTML=`<header class="foto dcab">${fundo(d.im[0])}<div class="in"><div><strong>${d.i}</strong><h1>${d.t}</h1></div><p>${d.k}</p><p>${d.tag?`<b>${d.tag}.</b> `:''}${d.q}. Dormir: ${d.z}.</p><div class="wx" data-dia="${d.i}"></div></div></header>
+ <div class="in"><div class="abas" role="tablist">${['Roteiro','Comer e noite','Extras'].map((t,k)=>`<button role="tab" data-aba="${k}">${t}</button>`).join('')}</div>
+ <div class="pn dois" role="tabpanel"><ol class="tl">${d.h.map(([h,t,o,q])=>`<li data-h="${h}"><time>${h}</time><div><b>${q?L(q,t):t}</b>${o?`<span>${o}</span>`:''}</div></li>`).join('')}</ol>
+ <div class="gap"><div class="go"><h3>Rotas no Google Maps</h3>${d.r.map(([t,a,m])=>`<a href="${dir(a,m)}" target="_blank" rel="noopener">${PINO}${t}</a>`).join('')}</div><div class="at"><h3>Pontos de atenção</h3>${ul(d.a)}</div>${d.sw?'<div class="troca" data-troca></div>':''}${d.im.slice(1).map(k=>`<figure><img src="${IMG[k][0]}" alt="${IMG[k][1]}" loading="lazy"><figcaption>${cred(k)}</figcaption></figure>`).join('')}</div></div>
+ <div class="pn dois" role="tabpanel"><div><h3>Onde comer hoje</h3><div class="gr" style="margin-top:10px">${d.e.map(([k,s])=>`<article><h3>${L(E[k][2],E[k][1])}</h3><small>${s}</small><p>${E[k][4]}</p></article>`).join('')}</div></div><div class="at noite">${box('Noite a dois',d.n)}</div></div>
+ <div class="pn" role="tabpanel">${box('Se sobrar tempo',d.o)}${d.c?`<div><h3>Compras</h3><p>${d.c}</p></div>`:''}${d.b?`<div class="at"><h3>Plano B</h3><p>${d.b}</p></div>`:''}</div>
+ <p class="cr" style="margin-top:28px">Foto de fundo: ${cred(d.im[0])}.</p></div>
+ <div class="fim"><div class="in">${desenho(d.tm)}<nav aria-label="Outros dias">${ant?`<a href="#dia-${ant.i}"><small>Dia ${ant.i}</small>${ant.t}</a>`:''}${prox?`<a href="#dia-${prox.i}"><small>Dia ${prox.i}</small>${prox.t}</a>`:''}</nav></div></div>`;
+ abas();marca()};
 
 // PAINEL "AGORA": relógios, próximo compromisso e clima. Previsão da Open-Meteo, guardada no aparelho para quando não houver sinal.
 const CEU=[[[0],'céu limpo','sol'],[[1,2],'sol e nuvens','parcial'],[[3],'nublado','nuvem'],[[45,48],'neblina','neblina'],[[51,53,55,56,57],'garoa','chuva'],[[61,63,65,66,67,80,81,82],'chuva','chuva'],[[71,73,75,77,85,86],'neve','neve'],[[95,96,99],'trovoada','raio']];
@@ -54,32 +53,48 @@ const busca=async()=>{
   clima={em:Date.now(),l:Object.fromEntries(k.map((x,i)=>[x,{c:j[i].current,d:j[i].daily}]))};set('clima',clima);falhou=false}catch{falhou=true}
  tempo();agora()};
 const previsao=(k,dia)=>{const d=clima?.l[k]?.d,i=d?d.time.indexOf(dia):-1;return i<0||d.temperature_2m_max[i]==null?null:{c:d.weather_code[i],mx:d.temperature_2m_max[i],mn:d.temperature_2m_min[i],ch:d.precipitation_probability_max[i],nv:d.snowfall_sum[i]}};
-const tempo=()=>document.querySelectorAll('.wx').forEach(e=>{const d=days().find(x=>x.i===e.dataset.dia),dia=iso(d.i),v=d.p.map(k=>[k,previsao(k,dia)]).filter(x=>x[1]);
- const abre=new Date(new Date(dia+'T12:00Z')-15*864e5);
- e.innerHTML=v.length?v.map(([k,p])=>`<div>${ico(p.c)}<p><b>${LUGAR[k][0]}</b> ${gr(p.mn)} a ${gr(p.mx)}<br>${ceu(p.c)[1]}${p.nv>=.5?`, ${Math.round(p.nv)||1} cm de neve`:p.ch>=30?`, ${p.ch}% de chance de chuva ou neve`:''}</p></div>`).join('')
- :dia<today?'':clima&&hoje()<abre.toISOString().slice(0,10)?`<p>Previsão a partir de ${abre.toISOString().slice(8,10)}/${abre.toISOString().slice(5,7)}.</p>`:falhou?'<p>Previsão indisponível agora.</p>':''});
+const tipico=k=>LUGAR[k][4];
+const tempo=()=>document.querySelectorAll('[data-dia]').forEach(e=>{const d=days().find(x=>x.i===e.dataset.dia),t=iso(d.i);
+ e.innerHTML=d.p.map(k=>{const p=previsao(k,t),n=`<b>${LUGAR[k][0]}</b>`;return p?`<div>${ico(p.c)}<p>${n} ${gr(p.mn)} a ${gr(p.mx)}<br>${ceu(p.c)[1]}${p.nv>=.5?`, ${Math.round(p.nv)||1} cm de neve`:p.ch>=30?`, ${p.ch}% de chance de chuva ou neve`:''}</p></div>`:`<div><p>${n} ${gr(tipico(k)[0])} a ${gr(tipico(k)[1])}<br>típico de janeiro</p></div>`}).join('')});
 const FIM='2027-01-09';
+const min=z=>{const[h,m]=hora(z).split(':');return +h*60+ +m}, emMin=x=>{const[h,n]=x.split('h');return(+h||24)*60+ +n};
+const proximo=d=>iso(d.i)===today?d.h.filter(x=>emMin(x[0])>=min('Europe/Rome')).sort((a,b)=>emMin(a[0])-emMin(b[0]))[0]:null;
+// Destaca o próximo horário na lista do dia de hoje.
+const marca=()=>{const id=location.hash.slice(5),d=location.hash.startsWith('#dia-')&&days().find(x=>x.i===id),p=d&&proximo(d);document.querySelectorAll('.tl li').forEach(l=>l.classList.toggle('jaz',!!p&&l.dataset.h===p[0]))};
 const agora=()=>{
- const t=hoje();if(t!==today){today=t;menu();spy();tempo()}
- const D=days(),d=D.find(x=>iso(x.i)===today)||(today<iso('29')?D[0]:D.at(-1)),em=iso(d.i)===today,agr=new Date();
- // Diferença real entre os dois fusos, sem número fixo.
- const min=z=>{const[h,m]=hora(z,agr).split(':');return +h*60+ +m},dif=Math.round((((min('Europe/Rome')-min('America/Sao_Paulo'))%1440)+1440)%1440/60);
- const m=min('Europe/Rome'),px=em&&d.h.map(x=>{const[h,n]=x[0].split('h');return[(+h||24)*60+ +n,x]}).sort((a,b)=>a[0]-b[0]).find(x=>x[0]>=m);
- const faltam=Math.round((new Date(iso('29'))-new Date(today))/864e5);
- $('agora').style.cssText=cores(d.tm);
- $('rel').innerHTML=[['Itália e Suíça','Europe/Rome'],['Brasil, Brasília','America/Sao_Paulo']].map(([n,z])=>`<div><p>${n}</p><time>${hora(z,agr)}</time><p>${new Intl.DateTimeFormat('pt-BR',{timeZone:z,weekday:'long',day:'numeric',month:'long'}).format(agr)}</p></div>`).join('')+`<p class="dif">O Brasil está ${dif} horas atrás.</p>`;
- $('hj').innerHTML=today<iso('29')?`<h2>${faltam===1?'Falta 1 dia':`Faltam ${faltam} dias`}</h2><p>Primeira parada: <a href="#dia-29">${d.t}</a>.</p>`:today>FIM?'<h2>Boa volta para casa</h2>':`<h2>${d.t}</h2><p>${px?`A seguir, ${px[1][0]}: <b>${px[1][3]?L(px[1][3],px[1][1]):px[1][1]}</b>.`:'Os planos de hoje já passaram.'}</p><p><a href="#dia-${d.i}">Ver o dia ${d.i} inteiro</a></p>`;
- const card=(n,c)=>`<div>${ico(c.weather_code)}<p><b>${n}</b><br>${gr(c.temperature_2m)}, ${ceu(c.weather_code)[1]}<br>sensação de ${gr(c.apparent_temperature)}</p></div>`;
- $('cl').innerHTML=(aqui?card('Onde vocês estão',aqui):'')+(clima?d.p.map(k=>card(LUGAR[k][0],clima.l[k].c)).join(''):`<p>${falhou?'Sem contato com a previsão agora. Tente de novo com sinal.':'Buscando o clima.'}</p>`);
- $('at').textContent=clima?`Clima de ${new Intl.DateTimeFormat('pt-BR',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(clima.em)}, hora da Itália${falhou?'. Sem sinal para atualizar':''}. `:''};
+ today=hoje();
+ const D=days(),antes=today<iso('29'),d=D.find(x=>iso(x.i)===today)||(antes?D[0]:D.at(-1)),px=proximo(d),k=antes?'var':d.im[0];
+ const br=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),faltam=Math.round((new Date(iso('29'))-new Date(br))/864e5);
+ $('v-hoje').style.cssText=antes?'--dia:#1c313c':cores(d.tm);
+ if($('hfoto').getAttribute('src')!==IMG[k][0])$('hfoto').src=IMG[k][0];$('hfoto').style.objectPosition=POS[k]||'50% 50%';
+ const bt=`<div class="bts" style="margin-top:18px"><a class="bt" href="#${antes||today>FIM?'roteiro':'dia-'+d.i}">${antes||today>FIM?'Ver o roteiro':'Abrir o dia de hoje'}</a><a class="bt o" href="https://open.spotify.com/playlist/5Q6yMhmyn8gyE0vhTDf7xx" target="_blank" rel="noopener">Nossa playlist</a></div>`;
+ $('hj').innerHTML=(antes?`<h1>Itália a dois</h1><p style="margin-top:10px">${faltam===1?'Falta 1 dia':`Faltam ${faltam} dias`}. Primeira parada: Milão.</p>`:today>FIM?'<h1>Boa volta para casa</h1>':`<p>Dia ${d.i}</p><h1>${d.t}</h1><p style="margin-top:10px">${px?`A seguir, ${px[0]}: <b>${px[3]?L(px[3],px[1]):px[1]}</b>`:'Os planos de hoje já passaram.'}</p>`)+bt;
+ const dif=((min('Europe/Rome')-min('America/Sao_Paulo'))%1440+1440)%1440/60;
+ $('rel').innerHTML=[['Itália e Suíça','Europe/Rome',''],['Brasil','America/Sao_Paulo',`, ${dif} horas a menos`]].map(([n,z,x])=>`<div><p><b>${n}</b>${x}</p><time>${hora(z)}</time><p>${new Intl.DateTimeFormat('pt-BR',{timeZone:z,weekday:'short',day:'numeric',month:'short'}).format(new Date())}</p></div>`).join('');
+ const card=(n,c)=>`<div>${ico(c.weather_code)}<p><b>${n}</b> ${gr(c.temperature_2m)}<br>${ceu(c.weather_code)[1]}, sensação ${gr(c.apparent_temperature)}</p></div>`;
+ $('cl').innerHTML=(aqui?card('Onde vocês estão',aqui):'')+d.p.map(k=>clima?card(LUGAR[k][0],clima.l[k].c):`<div><p><b>${LUGAR[k][0]}</b> ${gr(tipico(k)[0])} a ${gr(tipico(k)[1])}<br>típico de janeiro</p></div>`).join('');
+ $('at').textContent=clima?`Clima de ${new Intl.DateTimeFormat('pt-BR',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(clima.em)}, hora da Itália${falhou?'. Sem sinal para atualizar':''}. `:falhou?'Sem contato com a previsão ao vivo. ':'';marca()};
 $('gps').onclick=()=>{const m=x=>$('gm').textContent=x;if(!navigator.geolocation)return m('Este navegador não informa a localização.');m('Procurando vocês.');
  navigator.geolocation.getCurrentPosition(async p=>{try{aqui=(await pega(`${API}&latitude=${p.coords.latitude.toFixed(2)}&longitude=${p.coords.longitude.toFixed(2)}`)).current;m('');agora()}catch{m('Sem contato com a previsão agora.')}},()=>m('Sem acesso à localização. Libere nas permissões do navegador.'),{timeout:15e3})};
-tempo();agora();busca();
+
+// TELAS: #hoje, #roteiro, #dia-29, #comer, #compras, #dicas
+const tela=()=>{const x=location.hash.slice(1),i=x.startsWith('dia-')?x.slice(4):'',ok=days().some(d=>d.i===i),v=ok?'dia':['roteiro','comer','compras','dicas'].includes(x)?x:'hoje';
+ document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('#bar a').forEach(a=>{const on=a.hash==='#'+(v==='dia'?'roteiro':v);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ lista();if(ok)dia(i);trocas();tempo();agora()};
+addEventListener('hashchange',()=>{aba=0;tela();scrollTo(0,0)});
+
+const done=get('feito',{});
+$('todo').innerHTML=TODO.map(([k,t])=>`<label><input type="checkbox" id="t-${k}"${done[k]?' checked':''}><span>${t}</span></label>`).join('');
+$('todo').onchange=e=>{done[e.target.id.slice(2)]=e.target.checked;set('feito',done)};
+$('lojas').innerHTML=[...new Set(S.map(s=>s[0]))].map(c=>`<div><h3>${c}</h3>${ul(S.filter(s=>s[0]===c).map(s=>`<b>${L(s[2],s[1])}</b>: ${s[3]}`))}</div>`).join('');
+let city='Todas';const eat=()=>{const v=Object.values(E);
+ $('fl').innerHTML=['Todas',...new Set(v.map(e=>e[0]))].map(c=>`<button aria-pressed="${c===city}">${c}</button>`).join('');
+ $('gr').innerHTML=v.filter(e=>city==='Todas'||e[0]===city).map(e=>`<article><h3>${L(e[2],e[1])}</h3><small>${e[3]}</small><p>${e[4]}</p></article>`).join('')};
+$('fl').onclick=e=>{if(e.target.tagName==='BUTTON'){city=e.target.textContent;eat()}};eat();
+document.querySelectorAll('[data-cred]').forEach(e=>e.innerHTML=cred(e.dataset.cred));
+tela();busca();
 setInterval(()=>{agora();busca()},3e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){agora();busca()}});
-// Durante a viagem, abre no painel do dia.
-const go=location.hash.length>1?document.querySelector(location.hash):today>=iso('29')&&today<=FIM?$('agora'):null;
-if(go)go.scrollIntoView({behavior:'instant'});
-spy();
 // O tocador do Spotify só carrega no site publicado; em outros lugares fica o link.
 if(location.hostname.endsWith('github.io'))$('tocador').innerHTML='<iframe title="Playlist no Spotify" src="https://open.spotify.com/embed/playlist/5Q6yMhmyn8gyE0vhTDf7xx" width="100%" height="352" style="border:0;border-radius:12px" loading="lazy" allow="encrypted-media; fullscreen"></iframe>';

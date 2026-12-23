@@ -197,12 +197,12 @@ const S=[
 ['Suíça','Coop e Migros','Migros, Lugano centro','Chocolate suíço a preço de mercado.'],
 ['Suíça','Via Nassa, Lugano','Via Nassa, Lugano','Relógios e grifes. Para olhar.']];
 
-// Lugares da previsão do tempo: [nome, latitude, longitude, altitude em metros]
+// Lugares da previsão do tempo: [nome, latitude, longitude, altitude em metros, [mínima, máxima] típicas de janeiro, estimadas]
 const LUGAR={
-milao:['Milão',45.464,9.19,120],varenna:['Varenna',46.011,9.284,220],bellinzona:['Bellinzona',46.195,9.02,240],lugano:['Lugano',46.004,8.951,273],
-verona:['Verona',45.438,10.992,59],turim:['Turim',45.07,7.687,240],aosta:['Aosta',45.737,7.32,583],pila:['Pila',45.686,7.307,1800],
-courmayeur:['Courmayeur',45.797,6.969,1224],skyway:['Topo do Skyway',45.845,6.933,3466],zermatt:['Zermatt',46.021,7.749,1608],
-mandello:['Mandello',45.917,9.32,214],tirano:['Tirano',46.216,10.169,441],stmoritz:['St. Moritz',46.498,9.839,1822]};
+milao:['Milão',45.464,9.19,120,[0,8]],varenna:['Varenna',46.011,9.284,220,[1,8]],bellinzona:['Bellinzona',46.195,9.02,240,[-1,7]],lugano:['Lugano',46.004,8.951,273,[0,8]],
+verona:['Verona',45.438,10.992,59,[0,8]],turim:['Turim',45.07,7.687,240,[0,8]],aosta:['Aosta',45.737,7.32,583,[-5,5]],pila:['Pila',45.686,7.307,1800,[-10,0]],
+courmayeur:['Courmayeur',45.797,6.969,1224,[-8,2]],skyway:['Topo do Skyway',45.845,6.933,3466,[-15,-8]],zermatt:['Zermatt',46.021,7.749,1608,[-10,0]],
+mandello:['Mandello',45.917,9.32,214,[1,8]],tirano:['Tirano',46.216,10.169,441,[-3,6]],stmoritz:['St. Moritz',46.498,9.839,1822,[-15,-5]]};
 
 const LUG=car=>({tm:'castelo',p:['bellinzona','lugano'],t:'Bellinzona e Lugano',im:['bell','lug'],q:'Só vocês dois',k:'Castelos da Unesco de manhã e um lago suíço à tarde. '+(car?'De carro, com a vinheta já comprada para Zermatt.':'De trem, tudo na mesma linha.'),
 h:[car?['8h00','Saída de Milão de carro','1h30 até Bellinzona. Estacione perto da estação e faça tudo a pé.','Bellinzona stazione']:['8h00','Trem Milano Centrale → Bellinzona','Cerca de 1h40. Tomem café antes: na Suíça custa o dobro.','Milano Centrale'],

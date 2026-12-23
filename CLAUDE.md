@@ -15,8 +15,10 @@ Não há build nem dependências. Para ver: `python3 -m http.server` e abrir `ht
 ## Campos de cada dia (`days` em dados.js)
 `i` dia, `w` dia da semana, `t` título, `im` fotos, `q` quem, `z` onde dormem, `k` resumo, `h` horários `[hora, título, nota, busca no Maps]`, `r` rotas `[nome, [paradas], modo]`, `a` pontos de atenção, `e` onde comer `[chave de E, nota]`, `n` noite a dois, `o` se sobrar tempo, `c` compras, `b` plano B, `tm` tema em temas.js, `p` lugares da previsão, chaves de `LUGAR`.
 
-## Painel "Agora"
-Relógios da Itália e de Brasília, próximo horário do dia e clima (Open-Meteo, sem chave, crédito obrigatório). "Hoje" segue o fuso da Itália. A última previsão fica no aparelho para uso sem sinal. Falha de rede nunca pode quebrar a página.
+## Telas
+Funciona como um app, com endereço por tela: `#hoje`, `#roteiro`, `#dia-29`, `#comer`, `#compras`, `#dicas`. Menu fixo embaixo no celular e no topo no computador. Cada dia tem três abas: Roteiro, Comer e noite, Extras.
+
+A tela Hoje traz relógios da Itália e do Brasil, próximo horário e clima (Open-Meteo, sem chave, crédito obrigatório). "Hoje" segue o fuso da Itália. A última previsão fica no aparelho para uso sem sinal; sem previsão, aparece a faixa típica de janeiro. Falha de rede nunca pode quebrar a página.
 
 Os dias 31/12 e 09/01 são trocáveis: `LUG` e `VER` guardam os dois passeios, e o botão da página inverte. Testar sempre as duas ordens.
 
@@ -28,7 +30,7 @@ Os dias 31/12 e 09/01 são trocáveis: `LUG` e `VER` guardam os dois passeios, e
 - Zermatt (07/01) segue "Ainda a confirmar" até o Iago dizer que fechou.
 
 ## Visual
-Base sóbria, nas cores da foto de Varenna: azul do lago, pedra clara, ocre só no botão da playlist e no rodapé, telha só nos avisos. Bodoni Moda nos títulos e números, Figtree no texto, as duas em `fontes/`. Cada dia tem fundo de cabeçalho, destaque e desenho do lugar, definidos em `temas.js`. Linhas finas, cantos quase retos. Funcionar em 360 px de largura, no claro e no escuro. Sem emojis.
+Foto de fundo com o texto por cima, em toda tela e nos cartões dos dias, com véu na cor do dia para garantir a leitura. Cores e desenho de cada lugar em `temas.js`. Bodoni Moda nos títulos e números, Figtree no texto, as duas em `fontes/`. Cantos arredondados, botões grandes, ocre para o item ativo. Intuitivo e visual, nada sóbrio demais. Funcionar em 360 px de largura, no claro e no escuro. Sem emojis.
 
 ## Melhorias, em ordem
 1. Funcionar sem internet: service worker com página, dados e fotos.
