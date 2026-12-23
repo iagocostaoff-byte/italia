@@ -1,6 +1,6 @@
-# Itália a dois
+# Itália e Suíça 2026-2027
 
-Site de viagem de um casal, Iago e Isabela, de 28/12/2026 a 10/01/2027, pelo norte da Itália e pela Suíça. No dia 28 o Iago faz escala em Amsterdã e a Isabela chega a Milão às 16h; no dia 10 ela volta de manhã e ele à noite. Os dois consultam no celular, na rua, muitas vezes com sinal ruim. Texto em português do Brasil, curto e direto.
+Site de viagem do Iago e da Isabela, com a família dela em boa parte dos dias, de 28/12/2026 a 10/01/2027, pelo norte da Itália e pela Suíça. No dia 28 o Iago faz escala em Amsterdã e a Isabela chega a Milão às 16h; no dia 10 ela volta de manhã e ele à noite. Os dois consultam no celular, na rua, muitas vezes com sinal ruim. Texto em português do Brasil, curto e direto.
 
 ## Arquivos
 - `index.html`: página, estilos e textos fixos (dicas, compras, rodapé).
