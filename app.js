@@ -115,4 +115,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){agora();b
 // O tocador do Spotify só carrega no site publicado; em outros lugares fica o link.
 if(location.hostname.endsWith('github.io'))$('tocador').innerHTML='<iframe title="Playlist no Spotify" src="https://open.spotify.com/embed/playlist/5Q6yMhmyn8gyE0vhTDf7xx" width="100%" height="352" style="border:0;border-radius:12px" loading="lazy" allow="encrypted-media; fullscreen"></iframe>';
 // Guarda o site no aparelho para abrir sem sinal.
-if('serviceWorker' in navigator&&(location.hostname.endsWith('github.io')||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.hostname.endsWith('github.io')||location.hostname==='localhost')){
+ // Versão nova chegou: recarrega uma vez, sozinho.
+ if(navigator.serviceWorker.controller){let ja=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!ja){ja=true;location.reload()}})}
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
+}

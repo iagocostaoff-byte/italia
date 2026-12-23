@@ -40,3 +40,5 @@ Foto de fundo com o texto por cima, em toda tela e nos cartões dos dias, com v�
 
 ## Publicar
 GitHub Pages, branch `main`, pasta raiz. O `noindex` do `index.html` deve continuar.
+
+A cada publicação, suba o número da versão nos dois lugares: `?v=` dos três scripts em `index.html` e `V` em `sw.js`. Sem isso, os celulares podem continuar com a versão antiga.
