@@ -205,6 +205,9 @@ const S=[
 ['Suíça','Coop e Migros','Migros, Lugano centro','Chocolate suíço a preço de mercado.'],
 ['Suíça','Via Nassa, Lugano','Via Nassa, Lugano','Relógios e grifes. Para olhar.']];
 
+// Capítulos da tela Roteiro: [primeiro dia, título, frase]
+const CAP=[['28','Chegada e Milão','Canais, Duomo, o lago e a virada do ano.'],['1','Turim','Faraós, luzes, café e um dia de estádio.'],['4','Neve em Aosta','O teto dos Alpes e o primeiro esqui.'],['7','Os 7 anos e o trem vermelho','Matterhorn, jantar no lago e a Suíça pela janela.'],['9','Despedida','Um último passeio, Milão e a volta.']];
+
 // Lugares da previsão do tempo: [nome, latitude, longitude, altitude em metros, [mínima, máxima] típicas de janeiro, estimadas]
 const LUGAR={
 amsterda:['Amsterdã',52.373,4.893,0,[1,6]],como:['Como',45.81,9.085,205,[0,8]],
@@ -349,7 +352,7 @@ h:[['10h00','Isabela: Musei Reali','Palazzo Reale, Armeria, Galleria Sabauda e C
 ['7h50','Iago: trem Turim → Milão','Rápido, cerca de 1h.','Torino Porta Susa'],
 ['9h15','Iago: CityLife','Torres modernas na linha M5, a do estádio.','CityLife, Milano'],
 ['11h15','Iago: San Siro','Loja, panino con salamella (€6 a €8) e entrada até 11h45.','Stadio San Siro, Milano'],
-['12h30','Inter x Sassuolo','Termina por volta das 14h25.'],
+['12h30','Iago: Inter x Sassuolo','Termina por volta das 14h25.'],
 ['15h30','Iago: tarde livre','Bar Luce, na Fondazione Prada, ou mercado de Natal do Duomo.','Bar Luce, Milano'],
 ['17h30','Iago: M4 até Linate','Meia hora a partir de San Babila. Carro às 18h30.','Aeroporto di Milano Linate'],
 ['20h30','Reencontro em Turim','1h45 a 2h de autoestrada.']],
@@ -357,7 +360,7 @@ r:[['Isabela: centro a pé, uns 2 km',['Musei Reali, Torino','Duomo di Torino','
 a:['Musei Reali: o bilhete grátis só sai na bilheteria do museu. Cheguem cedo.','Estádio: passaporte, ingresso no celular e mochila pequena, sem garrafa nem guarda-chuva.','Depois do jogo o metrô lota: conte 45 minutos.','Na retirada: CNH física, PID, passaporte e cartão de crédito com senha. Fotografe o carro.'],
 o:['<b>Superga:</b> basílica no morro, com a cidade e os Alpes. Suba no bondinho Sassi-Superga; confirme o horário.','<b>Reggia di Venaria:</b> o Versalhes de Turim, uns 40 minutos do centro.','<b>Egípcio:</b> hoje até 20h, se ficou faltando.'],
 e:[['savona','almoço da Isabela'],['eataly','no Lingotto'],['luce','café do Iago'],['scan','jantar tarde, reserve']],
-c:'Eataly Lingotto para levar comida: massas, chocolate e café.'},
+c:'Eataly Lingotto para levar comida: massas, chocolate e café.',b:'Chuva em Turim? O dia já é quase todo coberto: Musei Reali, arcadas da Via Po e Museu Egípcio até 20h. Em San Siro, leve capa, porque guarda-chuva não entra.'},
 
 {i:'4',tm:'arco',p:['turim','aosta','pila'],n:["Telecabine à noite e jantar em Pila, com as luzes de Aosta lá embaixo. €8 ida e volta, até 23h30. Só hoje e amanhã."],w:'seg, jan',t:'Turim → Aosta e primeira neve',im:['aosta'],q:'Todos juntos. Vocês de carro',z:'Aosta, até 07/01',k:'Estrada entre castelos, neve à tarde e ruínas romanas à noite.',
 h:[['8h30','Turim → Aosta','1h30 de carro. O Forte di Bard aparece na estrada.','Forte di Bard'],

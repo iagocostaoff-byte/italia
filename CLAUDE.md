@@ -7,6 +7,7 @@ Site de viagem de um casal, Iago e Isabela, de 28/12/2026 a 10/01/2027, pelo nor
 - `dados.js`: todo o conteúdo dos dias, restaurantes, lojas e fotos. Quase toda mudança é aqui.
 - `temas.js`: cores e desenho em linha de cada lugar.
 - `app.js`: monta a página, os links do Google Maps, o menu e as marcações.
+- `sw.js` e `manifest.webmanifest`: uso sem sinal e ícone na tela inicial. Arquivo novo entra na lista de `sw.js`.
 - `fontes/`: fontes do site, licença OFL.
 - `fotos/`: imagens do Wikimedia Commons.
 
@@ -16,7 +17,7 @@ Não há build nem dependências. Para ver: `python3 -m http.server` e abrir `ht
 `i` dia, `w` dia da semana, `t` título, `im` fotos, `q` quem, `z` onde dormem, `k` resumo, `h` horários `[hora, título, nota, busca no Maps]`, `r` rotas `[nome, [paradas], modo]`, `a` pontos de atenção, `e` onde comer `[chave de E, nota]`, `n` noite a dois, `o` se sobrar tempo, `c` compras, `b` plano B, `tm` tema em temas.js, `p` lugares da previsão, chaves de `LUGAR`.
 
 ## Telas
-Funciona como um app, com endereço por tela: `#hoje`, `#roteiro`, `#dia-29`, `#comer`, `#compras`, `#dicas`. Menu fixo embaixo no celular e no topo no computador. Ao abrir um dia, o clima vem primeiro, acima da foto. Cada dia tem três abas: Roteiro, Comer e noite, Extras.
+Funciona como um app, com endereço por tela: `#hoje`, `#roteiro`, `#dia-29`, `#comer`, `#compras`, `#dicas`. Menu fixo embaixo no celular e no topo no computador. Ao abrir um dia, o clima vem primeiro, acima da foto. Cada dia tem três abas: Roteiro, Comer, Plano B. No topo do dia aparecem também "A seguir" e avisos de chuva e frio, tirados da previsão. "Comer" abre na região do dia. O Roteiro é dividido em capítulos (`CAP`). O prefixo "Iago: " ou "Isabela: " no título de um horário separa os dois roteiros.
 
 A tela Hoje traz relógios da Itália e do Brasil, próximo horário e clima (Open-Meteo, sem chave, crédito obrigatório). "Hoje" segue o fuso da Itália. A última previsão fica no aparelho para uso sem sinal; sem previsão, aparece a faixa típica de janeiro. Falha de rede nunca pode quebrar a página.
 
@@ -33,11 +34,9 @@ Os dias 31/12 e 09/01 são trocáveis: `LUG` e `VER` guardam os dois passeios, e
 Foto de fundo com o texto por cima, em toda tela e nos cartões dos dias, com véu na cor do dia para garantir a leitura. Cores e desenho de cada lugar em `temas.js`. Bodoni Moda nos títulos e números, Figtree no texto, as duas em `fontes/`. Cantos arredondados, botões grandes, ocre para o item ativo. Intuitivo e visual, nada sóbrio demais. Funcionar em 360 px de largura, no claro e no escuro. Sem emojis.
 
 ## Melhorias, em ordem
-1. Funcionar sem internet: service worker com página, dados e fotos.
-2. Ícone e manifesto para adicionar à tela inicial.
-3. Mapa por dia com as paradas numeradas (Leaflet), mantendo os botões do Google Maps.
-4. Fotos de inverno melhores para Lugano, Aosta e Pila.
-5. Reconferir horários de feriado (31/12, 01/01 e 06/01) e as reservas da lista "O que falta fechar".
+1. Mapa por dia com as paradas numeradas (Leaflet), mantendo os botões do Google Maps.
+2. Fotos de inverno melhores para Lugano, Aosta e Pila.
+3. Reconferir horários de feriado (31/12, 01/01 e 06/01) e as reservas da lista "O que falta fechar".
 
 ## Publicar
 GitHub Pages, branch `main`, pasta raiz. O `noindex` do `index.html` deve continuar.
