@@ -3,6 +3,10 @@
 const reps=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const arco=(x,y,w,b=160)=>`M${x} ${b}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${b}`;
 const TEMAS={
+// Amsterdã: noite azul e luz de lampião
+canal:{c:['#2b2a45','#7a4f1c','#f0c17c','#f3eee6','#22202b'],d:'M0 118H400'+reps(7,i=>{const x=22+i*52,y=[52,40,58,34,50,42,56][i],m=x+22;return `M${x} 118V${y}h44v66`+(i%2?`M${x} ${y}h8v-8h7v-8h14v8h7v8h8`:`M${x} ${y}q10-4 12-16h20q2 12 12 16`)+`M${x+7} ${y+10}h9v13h-9zM${x+28} ${y+10}h9v13h-9zM${x+7} ${y+32}h9v13h-9zM${x+28} ${y+32}h9v13h-9zM${m-5} 118v-12h10v12`})+'M20 134q10-6 20 0t20 0 20 0M150 142q10-6 20 0t20 0 20 0 20 0M280 134q10-6 20 0t20 0 20 0M90 154q10-6 20 0t20 0M240 156q10-6 20 0t20 0'},
+// Como: a funicular subindo de Brunate
+funicular:{c:['#14504f','#1c6462','#92d1cd','#e5efee','#142625'],d:'M0 104 50 74 96 90 190 22 268 70 318 54 400 96M176 32v-14h12v14M179 18l3-8 3 8M96 130 200 40M104 130 208 40M138 82l22-19 10 11-22 19zM150 72l10 11M0 130H400'+reps(5,i=>`M${226+i*30} 130v-${[14,22,12,18,14][i]}l11-9 11 9V130`)+'M20 144q10-6 20 0t20 0 20 0M150 150q10-6 20 0t20 0 20 0M290 144q10-6 20 0t20 0 20 0'},
 // Duomo: mármore rosado de Candoglia
 duomo:{c:['#4b3a3d','#7d4a52','#e2b6bb','#f1ebea','#251d1f'],d:'M60 160V96L200 34 340 96V160M60 110 200 48 340 110'+reps(9,i=>{const x=60+i*35,y=96-(1-Math.abs(i-4)/4)*62;return `M${x-5} 160V${y}l5-${i===4?32:24} 5 ${i===4?32:24}V160`})+reps(5,i=>{const x=[77,112,182,252,287][i],w=i===2?36:24;return `M${x} 160v-${i===2?34:24}q0-${w/2} ${w/2}-${w*.8} ${w/2} ${w*.3} ${w/2} ${w*.8}V160`})+'M188 92q0-14 12-20 12 6 12 20v14h-24z'},
 // Varenna: a água funda do lago

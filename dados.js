@@ -1,6 +1,8 @@
 // CONTEÚDO DO SITE. É aqui que se edita o roteiro. Campos explicados no CLAUDE.md.
 // IMG: [arquivo, legenda, autor, licença, página da foto]
 const IMG={
+ "ams": ["fotos/ams.jpg","Pontes do Keizersgracht iluminadas","Massimo Catarinella","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:KeizersgrachtReguliersgrachtAmsterdam.jpg"],
+ "como": ["fotos/como.jpg","Como, o lago e o morro de Brunate, no verão","Marimari52","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Panorama_di_Como_e_del_primo_bacino_del_lago.jpg"],
  "duomo": [
   "fotos/duomo.jpg",
   "Piazza Duomo e a Galleria",
@@ -111,11 +113,17 @@ const TODO=[
 ['skyway','<b>Skyway</b> de 05/01: ingresso online, de preferência reembolsável.'],
 ['aula','<b>Aula de esqui</b> em grupo em Pila, para 04 ou 06/01.'],
 ['hotel','<b>Hotel de Milão, 08 a 10/01:</b> conferir se está tudo certo.'],
+['como','<b>10/01:</b> decidir Como x Lazio e conferir o horário oficial do jogo.'],
 ['pneu','<b>Carro:</b> pedir pneu de inverno à locadora por escrito.'],
 ['vinheta','<b>Vinheta suíça e túnel do Gran San Bernardo:</b> comprar quando souber a placa.']];
 
 // chave: [região, nome, busca no mapa, tipo, descrição]
 const E={
+papen:['Amsterdã','Café Papeneiland','Café Papeneiland, Prinsengracht 2, Amsterdam','Café de 1642, no canal','Azulejos de Delft, bitterballen e torta de maçã.'],
+vlem:['Amsterdã','Vleminckx','Vleminckx, Voetboogstraat 33, Amsterdam','Batata frita, para levar','A batata com maionese mais famosa da cidade.'],
+loetje:['Amsterdã','Loetje Centraal','Loetje Centraal, Stationsplein, Amsterdam','Jantar rápido na estação','Bife ao molho de manteiga, do lado do trem para o aeroporto.'],
+monti:['Lagos','Osteria Monti 38','Osteria Monti 38, Via Maurizio Monti 38, Como','Como, €30 a €40','Cozinha lombarda sob arcos de pedra. No domingo, almoço das 12h às 14h30.'],
+proma:['Lagos','Piazza Roma','PiazzaRomaComo, Piazza Roma 43, Como','Como, no centro','Ravióli e carnes. Almoço das 12h às 14h30; fecha às terças.'],
 confine:['Milão','Confine','Confine Pizza e Cantina, Piazza Cardinal Massaia, Milano','Pizza, 3ª do mundo em 2026','Massas e cozimentos diferentes, €10 a €15 por item. Fecha de 31/12 a 04/01.'],
 sabb:['Milão','Trattoria Sabbioneda da Romolo','Trattoria Sabbioneda Da Romolo, Via Alessandro Tadino 32, Milano','Raiz e barata','Cotoleta à milanesa €11, polpettone €10. Só de segunda a sexta.'],
 abele:['Milão','Trattoria da Abele','Trattoria da Abele, Via Temperanza 5, Milano','Risoto','Clima dos anos 50, risotos abaixo de €20. Só jantar, a partir das 20h, de terça a domingo.'],
@@ -199,6 +207,7 @@ const S=[
 
 // Lugares da previsão do tempo: [nome, latitude, longitude, altitude em metros, [mínima, máxima] típicas de janeiro, estimadas]
 const LUGAR={
+amsterda:['Amsterdã',52.373,4.893,0,[1,6]],como:['Como',45.81,9.085,205,[0,8]],
 milao:['Milão',45.464,9.19,120,[0,8]],varenna:['Varenna',46.011,9.284,220,[1,8]],bellinzona:['Bellinzona',46.195,9.02,240,[-1,7]],lugano:['Lugano',46.004,8.951,273,[0,8]],
 verona:['Verona',45.438,10.992,59,[0,8]],turim:['Turim',45.07,7.687,240,[0,8]],aosta:['Aosta',45.737,7.32,583,[-5,5]],pila:['Pila',45.686,7.307,1800,[-10,0]],
 courmayeur:['Courmayeur',45.797,6.969,1224,[-8,2]],skyway:['Topo do Skyway',45.845,6.933,3466,[-15,-8]],zermatt:['Zermatt',46.021,7.749,1608,[-10,0]],
@@ -243,6 +252,29 @@ e:[['duca','almoço até 14h30'],['sotto','sob as arcadas'],['font','boa e barat
 c:nye?'As liquidações do Vêneto só começam em 05/01, então hoje é só vitrine.':'Dia bom de compras: liquidação no Vêneto desde 05/01. Via Mazzini e Corso Porta Borsari.'});
 
 const days=()=>{const A=swap?VER(true):LUG(false), Z=swap?LUG(true):VER(false);return [
+{i:'28',tm:'canal',p:['amsterda','milao'],w:'seg, dez',t:'Amsterdã para ele, Milão para ela',im:['ams'],q:'Iago em Amsterdã; Isabela em Milão com a família',z:'Milão',k:'O dia da chegada. Ele tem uma tarde de canais na escala, e ela vê o Duomo aceso primeiro.',
+n:['Troquem uma foto de cada cidade: os canais acesos para ela, o Duomo para ele.'],
+h:[['12h00','Iago: pouso em Amsterdã','Imigração e mala no depósito do aeroporto. Conte até 2 horas.','Schiphol Plaza'],
+['14h05','Iago: trem para a Centraal','15 a 20 minutos. Pague encostando o cartão na catraca.','Amsterdam Centraal'],
+['14h25','Iago: casas tortas do Damrak','A fila de casinhas que parece sair da água.','Damrak, Amsterdam'],
+['14h50','Iago: Café Papeneiland','Bitterballen num café de 1642, na esquina de dois canais.','Café Papeneiland, Amsterdam'],
+['15h20','Iago: Jordaan e casa de Anne Frank','Por fora, andando pelo Prinsengracht.','Anne Frank Huis, Amsterdam'],
+['15h50','Iago: Negen Straatjes','Nove ruazinhas de lojas entre os canais, com stroopwafel quente.','De Negen Straatjes, Amsterdam'],
+['16h20','Iago: Begijnhof e Vleminckx','Um pátio medieval escondido e a batata frita ao lado.','Begijnhof, Amsterdam'],
+['17h05','Iago: Praça Dam','Palácio Real iluminado.','Dam, Amsterdam'],
+['17h45','Iago: Amsterdam Light Festival','Obras de luz sobre os canais, acesas desde 16h30. Grátis a pé.','Oudeschans, Amsterdam'],
+['19h00','Iago: trem para o aeroporto','Limite: 19h10. Jantar já depois da segurança.','Amsterdam Centraal'],
+['23h00','Iago: chegada a Milão','Horário aproximado. M4 de Linate até o centro.','Aeroporto di Milano Linate'],
+['16h00','Isabela: chegada a Milão','Com a família. Malas e documentos primeiro.'],
+['18h00','Isabela: check-in e descanso','Horário estimado. Uma ida ao supermercado resolve água e café da manhã.'],
+['19h30','Isabela: Duomo e mercado de Natal','A praça iluminada. As barracas vão até 21h.','Piazza del Duomo, Milano'],
+['20h30','Isabela: jantar perto do Duomo','Al Cantinone serve direto até 22h.','Al Cantinone, Via Agnello 19, Milano']],
+r:[['Iago: Amsterdã a pé, uns 5 km',['Amsterdam Centraal','Damrak, Amsterdam','Café Papeneiland, Amsterdam','Anne Frank Huis, Amsterdam','De Negen Straatjes, Amsterdam','Begijnhof, Amsterdam','Dam, Amsterdam','Oudeschans, Amsterdam','Amsterdam Centraal']],['Isabela: Duomo a pé, uns 700 m',['Piazza del Duomo, Milano','Galleria Vittorio Emanuele II, Milano','Al Cantinone, Via Agnello 19, Milano']]],
+a:['Iago: se sair do aeroporto depois das 15h, faça só Damrak, Jordaan e Dam.','Iago: não compre museu com hora marcada, porque a fila da imigração pode atrasar tudo.','Iago: líquidos só até 100 ml, inclusive queijo mole.','Isabela: depois do voo longo, deixe a noite leve. Amanhã tem Milão inteira.','A partir da meia-noite o metrô de Milão roda pouco: confirme o último M4.'],
+o:['<b>Loja do Museu Van Gogh:</b> só se o Iago sair do aeroporto até 13h15.','<b>Bloemenmarkt:</b> o mercado de flores, a 5 minutos do Begijnhof.','<b>Galleria Vittorio Emanuele II:</b> a decoração de Natal, ao lado do Duomo.'],
+e:[['papen','lanche do Iago'],['vlem','batata, às 16h20'],['loetje','se quiser jantar antes do trem'],['cant','jantar da Isabela'],['spontini','pizza rápida em Milão']],
+c:'Em Amsterdã: stroopwafel de supermercado e queijo gouda duro a vácuo. Em Milão ainda não há liquidação.',b:'Imigração demorou demais? Iago fica no aeroporto. Isabela cansada? O Duomo fica para amanhã, e o jantar é perto de casa.'},
+
 {i:'29',tm:'duomo',p:['milao'],n:["Galleria e Duomo iluminados, depois que as lojas fecham e a praça esvazia.", "Jantar no Nerino Dieci, com a massa finalizada na forma de queijo. Reserve."],w:'ter, dez',t:'Milão: Duomo, Galleria e Brera',im:['duomo','gal'],q:'Todos juntos',z:'Milão',k:'De manhã, resolver o guarda-roupa. À tarde, a Milão dos cartões-postais, quase toda a pé.',
 h:[['9h30','Decathlon e Corso Buenos Aires','M1 direto do Duomo até Lima. Tudo numa nota só, com passaporte, para o tax free.','Decathlon, Corso Buenos Aires, Milano'],
 ['12h00','Almoço perto do Duomo','Panzerotto do Luini em pé ou Trattoria da Pino sentado.','Panzerotti Luini, Milano'],
@@ -408,5 +440,22 @@ c:'Bresaola e bitto em Tirano. Vai bem na mala despachada.',b:'Dia curto ou cans
 
 {...Z,i:'9',p:[...Z.p,'milao'],n:["Volta pelo Duomo iluminado, para se despedir de Milão."],w:'sáb, jan',z:'Milão',sw:1,k:Z.k+' Último dia juntos na Itália.',h:[...Z.h,['20h00','Jantar de despedida em Milão','Com a família. Reserve.'],['22h00','Malas prontas','Isabela sai cedo amanhã.']],
 e:[...Z.e,['milanese','jantar, já reaberta'],['colonna','jantar'],['abele','jantar, a partir das 20h']],
-b:swap?'Tempo ruim nos Alpes? Fiquem em Milão: liquidação no Corso Buenos Aires e a Pinacoteca di Brera.':'Sem pique para o trem? Fiquem em Milão: liquidação no Corso Buenos Aires, Brera e um almoço demorado. Ou Bergamo Alta, a 50 minutos.'}
+b:swap?'Tempo ruim nos Alpes? Fiquem em Milão: liquidação no Corso Buenos Aires e a Pinacoteca di Brera.':'Sem pique para o trem? Fiquem em Milão: liquidação no Corso Buenos Aires, Brera e um almoço demorado. Ou Bergamo Alta, a 50 minutos.'},
+
+{i:'10',tm:'funicular',p:['milao','como'],w:'dom, jan',t:'A volta dela e um dia em Como',im:['como'],q:'Isabela volta com a família; Iago fica até a noite',z:'',k:'Despedida cedo em Linate. Depois, o Iago tem o lago, o mirante de Brunate e talvez um jogo.',
+h:[['6h15','Saída para Linate','Todos juntos. Malas prontas desde a véspera.','Aeroporto di Milano Linate'],
+['7h00','Isabela: check-in em Linate','Voo de manhã. O tax free se resolve no último aeroporto da União Europeia.'],
+['8h30','Iago: carro até Como','Cerca de 1 hora. Pare num estacionamento coberto, fora da ZTL.','Como, Italia'],
+['9h45','Iago: Duomo de Como e centro','No domingo há missas: conte em ver por fora.','Duomo di Como'],
+['10h30','Iago: orla e Tempio Voltiano','Da Piazza Cavour, pela beira do lago.','Tempio Voltiano, Como'],
+['11h30','Iago: Como x Lazio, a confirmar','Jogo previsto para 12h30, no estádio à beira do lago. Sem jogo, almoço no centro.','Stadio Giuseppe Sinigaglia, Como'],
+['14h40','Iago: funicular de Brunate','7 minutos de subida.','Funicolare Como-Brunate'],
+['15h00','Iago: Faro Voltiano','O farol no alto do morro, com o lago e os Alpes. 30 minutos a pé, subindo.','Faro Voltiano, Brunate'],
+['16h30','Iago: saída de Como','Encha o tanque antes de chegar.','Como, Italia'],
+['18h15','Iago: devolver o carro','Limite: 18h30, em Linate. Voo à noite.','Aeroporto di Milano Linate']],
+r:[['Iago: Como a pé, uns 3 km',['Duomo di Como','Piazza Cavour, Como','Tempio Voltiano, Como','Stadio Giuseppe Sinigaglia, Como','Funicolare Como-Brunate']],['Iago: de Linate a Como, de carro',['Aeroporto di Milano Linate','Como, Italia'],'driving']],
+a:['Como x Lazio não está confirmado, e os sites divergem no horário. Confira na Lega Serie A.','Se o jogo for às 15h, acaba perto das 17h e aperta a devolução do carro.','Mala no porta-malas, nada à vista.','A funicular costuma parar para manutenção no inverno: veja o site da ATM. Quando para, há ônibus.','Fotografe o carro na devolução e guarde o recibo do tanque.'],
+o:['<b>Villa Olmo:</b> passeio plano pela orla, 20 minutos a pé do centro.','<b>Cernobbio:</b> a vila seguinte do lago, 10 minutos de carro.','<b>San Fedele:</b> igreja românica numa praça antiga, a 3 minutos do Duomo.'],
+e:[['monti','almoço, se não houver jogo'],['proma','almoço, se não houver jogo']],
+b:'Chuva ou neblina? Troque Brunate por um almoço demorado em Como, ou fique em Milão com a Pinacoteca di Brera e as liquidações.'}
 ]};

@@ -1,6 +1,6 @@
 # Itália a dois
 
-Site de viagem de um casal, Iago e Isabela, de 29/12/2026 a 09/01/2027, pelo norte da Itália e pela Suíça. Os dois consultam no celular, na rua, muitas vezes com sinal ruim. Texto em português do Brasil, curto e direto.
+Site de viagem de um casal, Iago e Isabela, de 28/12/2026 a 10/01/2027, pelo norte da Itália e pela Suíça. No dia 28 o Iago faz escala em Amsterdã e a Isabela chega a Milão às 16h; no dia 10 ela volta de manhã e ele à noite. Os dois consultam no celular, na rua, muitas vezes com sinal ruim. Texto em português do Brasil, curto e direto.
 
 ## Arquivos
 - `index.html`: página, estilos e textos fixos (dicas, compras, rodapé).
@@ -24,7 +24,7 @@ Os dias 31/12 e 09/01 são trocáveis: `LUG` e `VER` guardam os dois passeios, e
 
 ## Regras de conteúdo
 - É um guia do casal. À noite, só programas a dois ou com a família: jantar, passeio, mirante, luzes de Natal.
-- O repositório é público: nada de código de reserva, documento, telefone pessoal, valor pago, nome de hotel ou horário de voo.
+- O repositório é público: nada de código de reserva, documento, telefone pessoal, valor pago, nome de hotel, número ou horário exato de voo (a chegada dela às 16h o Iago pediu).
 - Não inventar horário, preço nem restaurante. Conferir na fonte oficial; sem confirmação, escrever "confirme".
 - Foto nova só com licença livre, com autor, licença e link na legenda.
 - Zermatt (07/01) segue "Ainda a confirmar" até o Iago dizer que fechou.
